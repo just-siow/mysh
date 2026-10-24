@@ -1,0 +1,381 @@
+mysh validation: 2026-10-24T14:38:22.693686+00:00
+
+$ gcc --version
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+EXIT: 0
+
+$ make clean
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+rm -f mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make CC=gcc
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+gcc -D_POSIX_C_SOURCE=200809L -std=c2x -Wall -Wextra -Wpedantic -O2 src/builtins.c src/exec.c src/jobs.c src/lexer.c src/main.c src/parser.c src/redir.c src/signals.c src/util.c  -o mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make test test-pty
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make[1]: Warning: File 'mysh' has modification time 0.0022 s in the future
+python3 tests/test_shell.py ./mysh
+test_background (__main__.ShellTests.test_background) ... ok
+test_bash_equivalence (__main__.ShellTests.test_bash_equivalence) ... ok
+test_debug_modes (__main__.ShellTests.test_debug_modes) ... ok
+test_descriptor_stability (__main__.ShellTests.test_descriptor_stability) ... ok
+test_environment_and_builtins (__main__.ShellTests.test_environment_and_builtins) ... ok
+test_exit_statuses (__main__.ShellTests.test_exit_statuses) ... ok
+test_input_mode (__main__.ShellTests.test_input_mode) ... ok
+test_invalid_atomic (__main__.ShellTests.test_invalid_atomic) ... ok
+test_large_pipeline (__main__.ShellTests.test_large_pipeline) ... ok
+test_literal_double_quotes (__main__.ShellTests.test_literal_double_quotes) ... ok
+test_redirections (__main__.ShellTests.test_redirections) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.829s
+
+OK
+python3 tests/test_pty.py ./mysh
+test_background_reader (__main__.TerminalTests.test_background_reader) ... ok
+test_continuation (__main__.TerminalTests.test_continuation) ... ok
+test_exit_warning (__main__.TerminalTests.test_exit_warning) ... ok
+test_idle_reaping (__main__.TerminalTests.test_idle_reaping) ... ok
+test_markers_and_reuse (__main__.TerminalTests.test_markers_and_reuse) ... ok
+test_prompt_signals_and_syntax (__main__.TerminalTests.test_prompt_signals_and_syntax) ... ok
+test_stop_bg_fg_interrupt (__main__.TerminalTests.test_stop_bg_fg_interrupt) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.111s
+
+OK
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ /usr/bin/clang-18 --version
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+EXIT: 0
+
+$ make clean
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+rm -f mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make CC=/usr/bin/clang-18
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+/usr/bin/clang-18 -D_POSIX_C_SOURCE=200809L -std=c23 -Wall -Wextra -Wpedantic -O2 src/builtins.c src/exec.c src/jobs.c src/lexer.c src/main.c src/parser.c src/redir.c src/signals.c src/util.c  -o mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make test test-pty
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make[1]: Warning: File 'mysh' has modification time 0.07 s in the future
+python3 tests/test_shell.py ./mysh
+test_background (__main__.ShellTests.test_background) ... ok
+test_bash_equivalence (__main__.ShellTests.test_bash_equivalence) ... ok
+test_debug_modes (__main__.ShellTests.test_debug_modes) ... ok
+test_descriptor_stability (__main__.ShellTests.test_descriptor_stability) ... ok
+test_environment_and_builtins (__main__.ShellTests.test_environment_and_builtins) ... ok
+test_exit_statuses (__main__.ShellTests.test_exit_statuses) ... ok
+test_input_mode (__main__.ShellTests.test_input_mode) ... ok
+test_invalid_atomic (__main__.ShellTests.test_invalid_atomic) ... ok
+test_large_pipeline (__main__.ShellTests.test_large_pipeline) ... ok
+test_literal_double_quotes (__main__.ShellTests.test_literal_double_quotes) ... ok
+test_redirections (__main__.ShellTests.test_redirections) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.837s
+
+OK
+python3 tests/test_pty.py ./mysh
+test_background_reader (__main__.TerminalTests.test_background_reader) ... ok
+test_continuation (__main__.TerminalTests.test_continuation) ... ok
+test_exit_warning (__main__.TerminalTests.test_exit_warning) ... ok
+test_idle_reaping (__main__.TerminalTests.test_idle_reaping) ... ok
+test_markers_and_reuse (__main__.TerminalTests.test_markers_and_reuse) ... ok
+test_prompt_signals_and_syntax (__main__.TerminalTests.test_prompt_signals_and_syntax) ... ok
+test_stop_bg_fg_interrupt (__main__.TerminalTests.test_stop_bg_fg_interrupt) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.117s
+
+OK
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ /usr/bin/clang-18 --analyze -D_POSIX_C_SOURCE=200809L -std=c23 -Wall -Wextra -Xanalyzer -analyzer-output=text src/builtins.c src/exec.c src/jobs.c src/lexer.c src/main.c src/parser.c src/redir.c src/signals.c src/util.c
+EXIT: 0
+
+$ make debug CC=gcc
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make clean
+make[2]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+rm -f mysh
+make[2]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make CFLAGS='-std=c2x -Wall -Wextra -Wpedantic -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie' LDFLAGS='-fsanitize=address,undefined -no-pie'
+make[2]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+gcc -D_POSIX_C_SOURCE=200809L -std=c2x -Wall -Wextra -Wpedantic -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie src/builtins.c src/exec.c src/jobs.c src/lexer.c src/main.c src/parser.c src/redir.c src/signals.c src/util.c -fsanitize=address,undefined -no-pie -o mysh
+make[2]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make test test-pty
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+make[1]: Warning: File 'mysh' has modification time 0.18 s in the future
+python3 tests/test_shell.py ./mysh
+test_background (__main__.ShellTests.test_background) ... ok
+test_bash_equivalence (__main__.ShellTests.test_bash_equivalence) ... ok
+test_debug_modes (__main__.ShellTests.test_debug_modes) ... ok
+test_descriptor_stability (__main__.ShellTests.test_descriptor_stability) ... ok
+test_environment_and_builtins (__main__.ShellTests.test_environment_and_builtins) ... ok
+test_exit_statuses (__main__.ShellTests.test_exit_statuses) ... ok
+test_input_mode (__main__.ShellTests.test_input_mode) ... ok
+test_invalid_atomic (__main__.ShellTests.test_invalid_atomic) ... ok
+test_large_pipeline (__main__.ShellTests.test_large_pipeline) ... ok
+test_literal_double_quotes (__main__.ShellTests.test_literal_double_quotes) ... ok
+test_redirections (__main__.ShellTests.test_redirections) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.569s
+
+OK
+python3 tests/test_pty.py ./mysh
+test_background_reader (__main__.TerminalTests.test_background_reader) ... ok
+test_continuation (__main__.TerminalTests.test_continuation) ... ok
+test_exit_warning (__main__.TerminalTests.test_exit_warning) ... ok
+test_idle_reaping (__main__.TerminalTests.test_idle_reaping) ... ok
+test_markers_and_reuse (__main__.TerminalTests.test_markers_and_reuse) ... ok
+test_prompt_signals_and_syntax (__main__.TerminalTests.test_prompt_signals_and_syntax) ... ok
+test_stop_bg_fg_interrupt (__main__.TerminalTests.test_stop_bg_fg_interrupt) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.147s
+
+OK
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make clean
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+rm -f mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ make CC=gcc
+make[1]: Entering directory '/mnt/c/Users/adusss/Documents/mysh-project'
+gcc -D_POSIX_C_SOURCE=200809L -std=c2x -Wall -Wextra -Wpedantic -O2 src/builtins.c src/exec.c src/jobs.c src/lexer.c src/main.c src/parser.c src/redir.c src/signals.c src/util.c  -o mysh
+make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
+EXIT: 0
+
+$ python3 tests/repeat_pty.py 20
+PTY pass 1/20
+PTY pass 2/20
+PTY pass 3/20
+PTY pass 4/20
+PTY pass 5/20
+PTY pass 6/20
+PTY pass 7/20
+PTY pass 8/20
+PTY pass 9/20
+PTY pass 10/20
+PTY pass 11/20
+PTY pass 12/20
+PTY pass 13/20
+PTY pass 14/20
+PTY pass 15/20
+PTY pass 16/20
+PTY pass 17/20
+PTY pass 18/20
+PTY pass 19/20
+PTY pass 20/20
+EXIT: 0
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi | cat; (cd /; pwd); sleep 0.01 & wait
+==2969== Memcheck, a memory error detector
+==2969== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2969== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2969== Command: ./mysh -c echo\ hi\ |\ cat;\ (cd\ /;\ pwd);\ sleep\ 0.01\ &\ wait
+==2969== 
+hi
+==2970== 
+==2970== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2970== 
+==2970== HEAP SUMMARY:
+==2970==     in use at exit: 1,579 bytes in 46 blocks
+==2970==   total heap usage: 80 allocs, 34 frees, 10,300 bytes allocated
+==2970== 
+==2970== LEAK SUMMARY:
+==2970==    definitely lost: 0 bytes in 0 blocks
+==2970==    indirectly lost: 0 bytes in 0 blocks
+==2970==      possibly lost: 0 bytes in 0 blocks
+==2970==    still reachable: 1,579 bytes in 46 blocks
+==2970==         suppressed: 0 bytes in 0 blocks
+==2970== Reachable blocks (those to which a pointer was found) are not shown.
+==2970== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==2970== 
+==2970== For lists of detected and suppressed errors, rerun with: -s
+==2970== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+/
+==2972== 
+==2972== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2972== 
+==2972== HEAP SUMMARY:
+==2972==     in use at exit: 1,579 bytes in 46 blocks
+==2972==   total heap usage: 100 allocs, 54 frees, 10,819 bytes allocated
+==2972== 
+==2972== LEAK SUMMARY:
+==2972==    definitely lost: 0 bytes in 0 blocks
+==2972==    indirectly lost: 0 bytes in 0 blocks
+==2972==      possibly lost: 0 bytes in 0 blocks
+==2972==    still reachable: 1,579 bytes in 46 blocks
+==2972==         suppressed: 0 bytes in 0 blocks
+==2972== Reachable blocks (those to which a pointer was found) are not shown.
+==2972== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==2972== 
+==2972== For lists of detected and suppressed errors, rerun with: -s
+==2972== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[1] 2973
+==2969== 
+==2969== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2969== 
+==2969== HEAP SUMMARY:
+==2969==     in use at exit: 0 bytes in 0 blocks
+==2969==   total heap usage: 108 allocs, 108 frees, 6,686 bytes allocated
+==2969== 
+==2969== All heap blocks were freed -- no leaks are possible
+==2969== 
+==2969== For lists of detected and suppressed errors, rerun with: -s
+==2969== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 0
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi > /tmp/mysh-valgrind-deandmfb/out; cat < /tmp/mysh-valgrind-deandmfb/out | cat; echo restored
+==2974== Memcheck, a memory error detector
+==2974== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2974== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2974== Command: ./mysh -c echo\ hi\ \>\ /tmp/mysh-valgrind-deandmfb/out;\ cat\ \<\ /tmp/mysh-valgrind-deandmfb/out\ |\ cat;\ echo\ restored
+==2974== 
+hi
+restored
+==2974== 
+==2974== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2974== 
+==2974== HEAP SUMMARY:
+==2974==     in use at exit: 0 bytes in 0 blocks
+==2974==   total heap usage: 68 allocs, 68 frees, 8,925 bytes allocated
+==2974== 
+==2974== All heap blocks were freed -- no leaks are possible
+==2974== 
+==2974== For lists of detected and suppressed errors, rerun with: -s
+==2974== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 0
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo before; echo x |
+==2977== Memcheck, a memory error detector
+==2977== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2977== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2977== Command: ./mysh -c echo\ before;\ echo\ x\ |
+==2977== 
+mysh: syntax: expected command
+==2977== 
+==2977== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2977== 
+==2977== HEAP SUMMARY:
+==2977==     in use at exit: 0 bytes in 0 blocks
+==2977==   total heap usage: 28 allocs, 28 frees, 1,309 bytes allocated
+==2977== 
+==2977== All heap blocks were freed -- no leaks are possible
+==2977== 
+==2977== For lists of detected and suppressed errors, rerun with: -s
+==2977== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 2
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hello > /definitely-missing-mysh/out
+==2978== Memcheck, a memory error detector
+==2978== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2978== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2978== Command: ./mysh -c echo\ hello\ \>\ /definitely-missing-mysh/out
+==2978== 
+mysh: /definitely-missing-mysh/out: No such file or directory
+==2978== 
+==2978== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2978== 
+==2978== HEAP SUMMARY:
+==2978==     in use at exit: 0 bytes in 0 blocks
+==2978==   total heap usage: 17 allocs, 17 frees, 743 bytes allocated
+==2978== 
+==2978== All heap blocks were freed -- no leaks are possible
+==2978== 
+==2978== For lists of detected and suppressed errors, rerun with: -s
+==2978== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 1
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c nonexistent_mysh_command
+==2979== Memcheck, a memory error detector
+==2979== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2979== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2979== Command: ./mysh -c nonexistent_mysh_command
+==2979== 
+mysh: nonexistent_mysh_command: No such file or directory
+==2980== 
+==2980== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2980== 
+==2980== HEAP SUMMARY:
+==2980==     in use at exit: 179 bytes in 6 blocks
+==2980==   total heap usage: 45 allocs, 39 frees, 2,865 bytes allocated
+==2980== 
+==2980== LEAK SUMMARY:
+==2980==    definitely lost: 0 bytes in 0 blocks
+==2980==    indirectly lost: 0 bytes in 0 blocks
+==2980==      possibly lost: 0 bytes in 0 blocks
+==2980==    still reachable: 179 bytes in 6 blocks
+==2980==         suppressed: 0 bytes in 0 blocks
+==2980== Reachable blocks (those to which a pointer was found) are not shown.
+==2980== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==2980== 
+==2980== For lists of detected and suppressed errors, rerun with: -s
+==2980== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==2979== 
+==2979== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2979== 
+==2979== HEAP SUMMARY:
+==2979==     in use at exit: 0 bytes in 0 blocks
+==2979==   total heap usage: 13 allocs, 13 frees, 414 bytes allocated
+==2979== 
+==2979== All heap blocks were freed -- no leaks are possible
+==2979== 
+==2979== For lists of detected and suppressed errors, rerun with: -s
+==2979== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 127
+
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c sh -c 'exit 7' & wait %1
+==2981== Memcheck, a memory error detector
+==2981== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2981== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2981== Command: ./mysh -c sh\ -c\ 'exit\ 7'\ &\ wait\ %1
+==2981== 
+[1] 2982
+==2981== 
+==2981== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==2981== 
+==2981== HEAP SUMMARY:
+==2981==     in use at exit: 0 bytes in 0 blocks
+==2981==   total heap usage: 46 allocs, 46 frees, 1,600 bytes allocated
+==2981== 
+==2981== All heap blocks were freed -- no leaks are possible
+==2981== 
+==2981== For lists of detected and suppressed errors, rerun with: -s
+==2981== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+EXIT: 7
+
+PASS: GCC, Clang C23, functional tests, PTY tests, static analysis, ASan/UBSan, Valgrind.
