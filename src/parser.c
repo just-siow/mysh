@@ -61,17 +61,22 @@ static Node *andor(Parser *p) {
     return n;
 }
 static Node *list(Parser *p) {
-    Node *n=andor(p);
+    Node *result=NULL;
+    while(peek(p)==SEMI && !strcmp(p->t->v[p->i].text,"\n")) p->i++;
+    Node *item=andor(p);
     while(!p->err && (peek(p)==SEMI||peek(p)==AMP)) {
         Kind k=peek(p);p->i++;
-        if(k==AMP) n=newnode(BACKGROUND,n,NULL);
+        if(k==AMP) item=newnode(BACKGROUND,item,NULL);
+        result=result?newnode(SEQUENCE,result,item):item;item=NULL;
+        while(peek(p)==SEMI && !strcmp(p->t->v[p->i].text,"\n")) p->i++;
         if(peek(p)==END||peek(p)==RP) break;
-        n=newnode(SEQUENCE,n,andor(p));
+        item=andor(p);
     }
-    return n;
+    return item?(result?newnode(SEQUENCE,result,item):item):result;
 }
 Node *parse(const Tokens *t,char **err) {
     Parser p={t,0,NULL}; Node *n=NULL;
+    while(peek(&p)==SEMI && !strcmp(t->v[p.i].text,"\n")) p.i++;
     if(peek(&p)!=END) n=list(&p);
     if(!p.err && peek(&p)!=END) bad(&p,"unexpected token");
     *err=p.err; if(p.err) { node_free(n);return NULL; } return n;
@@ -79,7 +84,8 @@ Node *parse(const Tokens *t,char **err) {
 void node_free(Node *n) {
     if(!n) return;
     node_free(n->left);node_free(n->right);
-    for(size_t i=0;i<n->argc;i++) free(n->argv[i]);free(n->argv);
+    for(size_t i=0;i<n->argc;i++) free(n->argv[i]);
+    free(n->argv);
     Redirect *r=n->redir;while(r) { Redirect *next=r->next;free(r->path);free(r);r=next; }free(n);
 }
 void node_dump(const Node *n,int d) {
