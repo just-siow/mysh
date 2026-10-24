@@ -1,0 +1,4 @@
+/mysh
+*.o
+__pycache__/
+/test-results/
