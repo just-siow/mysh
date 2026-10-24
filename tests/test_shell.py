@@ -90,6 +90,33 @@ class ShellTests(unittest.TestCase):
         self.assertEqual((r.stdout,r.returncode),('helloworld\n',0),r.stderr)
         r=self.run_shell(data='cat\nremaining data\n')
         self.assertEqual(r.stdout,'remaining data\n')
+        r=self.run_shell(data='cat &\nwait\necho retained\n')
+        self.assertEqual(r.stdout,'retained\n')
+        r=self.run_shell(data="printf '<%s>\\n' \\\n x\n")
+        self.assertEqual(r.stdout,'<x>\n')
+
+    def test_literal_double_quotes(self):
+        r=self.run_shell('echo "$HOME" "`pwd`" "a\\tb"')
+        self.assertEqual(r.stdout,'$HOME `pwd` a\\tb\n')
+
+    def test_descriptor_stability(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=subprocess.Popen([SHELL],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE,text=True,cwd=td)
+            try:
+                p.stdin.write('echo READY\n');p.stdin.flush()
+                self.assertEqual(p.stdout.readline(),'READY\n')
+                baseline=len(os.listdir(f'/proc/{p.pid}/fd'))
+                for _ in range(120):
+                    p.stdin.write('echo data > out; cat < out | cat > out2; sleep 0.001 & wait\n')
+                p.stdin.write('echo FINISHED\n');p.stdin.flush()
+                self.assertEqual(p.stdout.readline(),'FINISHED\n')
+                self.assertEqual(len(os.listdir(f'/proc/{p.pid}/fd')),baseline)
+                p.stdin.write('exit\n');p.stdin.flush()
+                self.assertEqual(p.wait(timeout=10),0)
+            finally:
+                if p.poll() is None: p.kill();p.wait()
+                p.stdin.close();p.stdout.close();p.stderr.close()
 
     def test_background(self):
         r=self.run_shell("sh -c 'exit 7' & wait %1")

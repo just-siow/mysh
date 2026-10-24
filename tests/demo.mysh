@@ -1,0 +1,18 @@
+# Run with ./mysh < tests/demo.mysh
+help
+echo '--- quotes ---'
+printf '<%s>\n' '' a"b c"d 'a|b' "a\tb"
+echo '--- pipeline ---'
+printf 'red\nblue\nred\n' | sort | uniq -c
+echo '--- conditions ---'
+false && echo NEVER || echo recovery
+true || echo NEVER && echo left-associative
+echo '--- isolated directory ---'
+pwd
+(cd /; pwd)
+pwd
+echo '--- background job ---'
+sleep 0.05 &
+jobs
+wait
+echo DONE
