@@ -40,6 +40,7 @@ def main():
         run(['make','test','test-pty'])
         run(['make','clean'])
         run(['make','CC=gcc'])
+        run(['python3','tests/repeat_pty.py','20'])
         with tempfile.TemporaryDirectory(prefix='mysh-valgrind-') as td:
             scenarios=[
                 ('echo hi | cat; (cd /; pwd); sleep 0.01 & wait',0),

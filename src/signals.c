@@ -25,7 +25,9 @@ static int install(int sig, void (*handler)(int), int flags) {
     return 0;
 }
 int signals_setup(int interactive) {
-    if (install(SIGCHLD, child_event, 0))
+    /* SIGCHLD must not leave stdio writes in an EINTR error state. poll still
+       wakes on this signal; blocking foreground waitpid explicitly retries. */
+    if (install(SIGCHLD, child_event, SA_RESTART))
         return 1;
     if (interactive) {
         int sigs[] = {SIGINT, SIGQUIT, SIGTSTP, SIGTTIN, SIGTTOU};

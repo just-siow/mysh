@@ -124,14 +124,14 @@ int main(int argc, char **argv) {
     else
         while (!sh.exiting) {
             jobs_poll(&sh.jobs);
+            if (sh.jobs.interactive && signals_prompt(1)) {
+                status = 1;
+                break;
+            }
             if (sh.jobs.interactive) {
                 jobs_print(&sh.jobs, 1);
                 fputs("mysh$ ", stdout);
                 fflush(stdout);
-            }
-            if (sh.jobs.interactive && signals_prompt(1)) {
-                status = 1;
-                break;
             }
             char *line = NULL;
             int r = read_line(&sh, &line);

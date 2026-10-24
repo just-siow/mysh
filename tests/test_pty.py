@@ -32,7 +32,10 @@ class TerminalTests(unittest.TestCase):
         until=time.monotonic()+timeout
         while needle not in self.pending:
             left=until-time.monotonic()
-            self.assertGreater(left,0,repr(self.pending))
+            if left <= 0:
+                state=pathlib.Path(f'/proc/{self.pid}/status').read_text()
+                wait=pathlib.Path(f'/proc/{self.pid}/wchan').read_text()
+                self.fail(f'timeout: {self.pending!r}; wchan={wait}; {state}')
             if select.select([self.fd],[],[],left)[0]:
                 try: chunk=os.read(self.fd,65536)
                 except OSError as e:
