@@ -103,6 +103,10 @@ int main(int argc, char **argv) {
                        "-analyzer-output=text",
                        "src/builtins.c",
                        "src/exec.c",
+                       "src/expand.c",
+                       "src/editor.c",
+                       "src/history.c",
+                       "src/completion.c",
                        "src/jobs.c",
                        "src/lexer.c",
                        "src/main.c",
@@ -136,7 +140,10 @@ int main(int argc, char **argv) {
     valgrind(log, "echo hello > /definitely-missing-mysh/out", 1);
     valgrind(log, "nonexistent_mysh_command", 127);
     valgrind(log, "sh -c 'exit 7' & wait %1", 7);
-    fputs("\nPASS: C-only tests; GCC, Clang C23, 11 functional groups, 7 PTY groups, 20 PTY "
+    valgrind(log, "false; echo $?; cat <<< \"$?\"; cat <<E\n$?\nE\n", 0);
+    valgrind(log, "echo x 2>&1; echo y 3>&1 1>&3; echo restored", 0);
+    valgrind(log, "echo x 2>&bad", 2);
+    fputs("\nPASS: C-only tests; GCC, Clang C23, 12 functional groups, 9 PTY groups, 20 PTY "
           "repeats, static analysis, ASan/UBSan, Valgrind.\n",
           log);
     require(fclose(log) == 0, "close validation log");

@@ -4,6 +4,9 @@
 #include "exec.h"
 #include "util.h"
 #include "signals.h"
+#include "editor.h"
+#include "history.h"
+#include <locale.h>
 #include <unistd.h>
 #include <poll.h>
 #include <signal.h>
@@ -12,7 +15,25 @@
 #include <string.h>
 #include <errno.h>
 /* Byte-at-a-time reads deliberately avoid stdio read-ahead stealing child stdin. */
-static int read_line(Shell *sh, char **out) {
+static void input_tick(void *context) {
+    Shell *sh = context;
+    jobs_poll(&sh->jobs);
+}
+static int read_line(Shell *sh, char **out, const char *prompt, const History *history) {
+    if (sh->jobs.interactive) {
+        int sig = 0;
+        int r = editor_readline(prompt, history, out, &sig, input_tick, sh);
+        if (r == EDITOR_CANCEL) {
+            sh->status = 130;
+            return -2;
+        }
+        if (r == EDITOR_SIGNAL) {
+            sh->exiting = 1;
+            sh->exit_code = 128 + sig;
+            return 0;
+        }
+        return r;
+    }
     size_t n = 0, cap = 128;
     char *s = mem(cap);
     for (;;) {
@@ -101,6 +122,8 @@ static int process(Shell *sh, const char *text, int dump, int *syntax_error) {
     return dump ? 0 : sh->status;
 }
 int main(int argc, char **argv) {
+    (void)setlocale(LC_CTYPE, "");
+    History history = {0};
     const char *command = NULL;
     int dump = 0;
     for (int i = 1; i < argc; i++) {
@@ -130,11 +153,12 @@ int main(int argc, char **argv) {
             }
             if (sh.jobs.interactive) {
                 jobs_print(&sh.jobs, 1);
-                fputs("mysh$ ", stdout);
+                /* Keep the next prompt on a fresh line even after echo -n. */
+                fputc('\n', stdout);
                 fflush(stdout);
             }
             char *line = NULL;
-            int r = read_line(&sh, &line);
+            int r = read_line(&sh, &line, "mysh$ ", &history);
             if (r == -2) {
                 status = sh.status;
                 putchar('\n');
@@ -149,18 +173,27 @@ int main(int argc, char **argv) {
             for (;;) {
                 Tokens t = lex(line);
                 int more = t.incomplete;
+                if (!t.error) {
+                    int depth = 0;
+                    for (size_t k = 0; k < t.n; k++) {
+                        if (t.v[k].kind == LP)
+                            depth++;
+                        if (t.v[k].kind == RP)
+                            depth--;
+                        if (depth < 0)
+                            break;
+                    }
+                    more = depth > 0;
+                }
                 /* Noninteractive unclosed quotes are errors; escaped newlines continue. */
-                if (!sh.jobs.interactive && t.error && strcmp(t.error, "line continuation"))
+                if (!sh.jobs.interactive && t.error && strcmp(t.error, "line continuation") &&
+                    strcmp(t.error, "unfinished here-document"))
                     more = 0;
                 tokens_free(&t);
                 if (!more)
                     break;
-                if (sh.jobs.interactive) {
-                    fputs("> ", stdout);
-                    fflush(stdout);
-                }
                 char *extra = NULL;
-                r = read_line(&sh, &extra);
+                r = read_line(&sh, &extra, "> ", NULL);
                 if (r <= 0) {
                     free(extra);
                     break;
@@ -181,10 +214,20 @@ int main(int argc, char **argv) {
                 status = 1;
                 break;
             }
-            /* Newline terminates a list, but redundant empty physical lines are valid. */
-            size_t len = strlen(line);
-            if (len && line[len - 1] == '\n')
-                line[len - 1] = 0;
+            if (sh.exiting) {
+                free(line);
+                break;
+            }
+            if (r < 0) {
+                free(line);
+                status = syserror("read");
+                break;
+            }
+            if (sh.jobs.interactive && history_add(&history, line) < 0) {
+                free(line);
+                status = syserror("history");
+                break;
+            }
             syntax_error = 0;
             status = process(&sh, line, dump, &syntax_error);
             sh.status = status;
@@ -195,5 +238,6 @@ int main(int argc, char **argv) {
     if (sh.exiting)
         status = sh.exit_code;
     jobs_destroy(&sh.jobs, 1);
+    history_free(&history);
     return status;
 }

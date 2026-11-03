@@ -33,3 +33,30 @@ int syserror(const char *w) {
     error(w, strerror(errno));
     return 1;
 }
+/* Видимый вывод спецсимволов; это оформление дампа, не повторный разбор. */
+void print_quoted(const char *s) {
+    putchar('"');
+    for (; *s; s++) {
+        switch (*s) {
+        case '\n':
+            fputs("\\n", stdout);
+            break;
+        case '\t':
+            fputs("\\t", stdout);
+            break;
+        case '\r':
+            fputs("\\r", stdout);
+            break;
+        case '\\':
+            fputs("\\\\", stdout);
+            break;
+        case '"':
+            fputs("\\\"", stdout);
+            break;
+        default:
+            putchar((unsigned char)*s);
+            break;
+        }
+    }
+    putchar('"');
+}

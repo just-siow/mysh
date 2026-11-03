@@ -4,6 +4,7 @@
 #include "redir.h"
 #include "signals.h"
 #include "util.h"
+#include "expand.h"
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -18,6 +19,17 @@
         result = 1;
     jobs_destroy(&sh->jobs, 1);
     _exit(result);
+}
+static char **arguments(const Node *n, int status) {
+    char **a = mem((n->argc + 1) * sizeof(*a));
+    for (size_t i = 0; i < n->argc; i++)
+        a[i] = expand_status(n->argv[i], n->arg_status[i], status);
+    return a;
+}
+static void arguments_free(char **a) {
+    for (size_t i = 0; a[i]; i++)
+        free(a[i]);
+    free(a);
 }
 /* execve avoids execvp's implicit /bin/sh fallback for ENOEXEC files. */
 [[noreturn]] static void external(char **a) {
@@ -150,12 +162,16 @@ static int launch(Shell *sh, const Node *n, int background) {
             sh->group = group;
             const Node *part = parts[i];
             free(parts);
-            if (redirect_apply(part->redir))
+            if (redirect_apply(part->redir, sh->status))
                 child_finish(sh, 1);
             if (part->kind == SIMPLE) {
-                if (builtin_known(part->argv[0]))
-                    child_finish(sh, builtin_run(sh, part->argv, part->argc));
-                external(part->argv);
+                char **a = arguments(part, sh->status);
+                if (builtin_known(a[0])) {
+                    int result = builtin_run(sh, a, part->argc);
+                    arguments_free(a);
+                    child_finish(sh, result);
+                }
+                external(a);
             }
             int status = execute(sh, part->kind == SUB ? part->left : part);
             child_finish(sh, sh->exiting ? sh->exit_code : status);
@@ -209,25 +225,34 @@ int execute(Shell *sh, const Node *n) {
     case BACKGROUND:
         s = launch(sh, n->left, 1);
         break;
-    case SIMPLE:
-        if (builtin_known(n->argv[0])) {
-            int saved[2];
+    case SIMPLE: {
+        char **a = arguments(n, sh->status);
+        if (builtin_known(a[0])) {
+            SavedFd *saved = NULL;
             if (!n->redir)
-                s = builtin_run(sh, n->argv, n->argc);
-            else if (redirect_save(saved))
+                s = builtin_run(sh, a, n->argc);
+            else if (redirect_save(n->redir, &saved))
                 s = 1;
             else {
-                s = redirect_apply(n->redir) ? 1 : builtin_run(sh, n->argv, n->argc);
+                int tty = sh->jobs.tty;
+                for (SavedFd *p = saved; p; p = p->next)
+                    if (p->target == tty && p->saved >= 0)
+                        sh->jobs.tty = p->saved;
+                s = redirect_apply(n->redir, sh->status) ? 1 : builtin_run(sh, a, n->argc);
+                sh->jobs.tty = tty;
                 if (redirect_restore(saved))
                     s = 1;
             }
             if (fflush(stdout) == EOF) {
-                syserror(n->argv[0]);
+                syserror(a[0]);
                 clearerr(stdout);
                 s = 1;
             }
+            arguments_free(a);
             break;
         }
+        arguments_free(a);
+    }
         /* fall through */
     default:
         s = launch(sh, n, 0);

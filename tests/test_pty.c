@@ -10,6 +10,7 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <time.h>
+#include <termios.h>
 #include <unistd.h>
 
 typedef struct {
@@ -32,6 +33,7 @@ static void expect(Terminal *t, const char *needle) {
         require(clock_gettime(CLOCK_MONOTONIC, &now) == 0, "clock");
         if (now.tv_sec - start.tv_sec >= 8) {
             fprintf(stderr, "Expected [%s], received [%s]\n", needle, t->pending);
+            fprintf(stderr, "Previous chunk: [%s]\n", t->last);
             if (kill(t->pid, SIGKILL) < 0 && errno != ESRCH)
                 perror("kill");
             require(0, "PTY timeout");
@@ -79,6 +81,8 @@ static Terminal open_terminal(const char *path) {
 static void command(Terminal *t, const char *s) {
     write_all(t->fd, s);
     write_all(t->fd, "\n");
+    /* Editor redraws contain prompts too; consume the submitted line first. */
+    expect(t, "\r\n");
     expect(t, "mysh$ ");
 }
 static void contains(const Terminal *t, const char *s) {
@@ -96,6 +100,7 @@ static void close_terminal(Terminal *t) {
 static void stop_bg_fg(const char *path) {
     Terminal t = open_terminal(path);
     write_all(t.fd, "sleep 20 | cat\n");
+    expect(&t, "\r\n");
     sleep_ms(150);
     write_all(t.fd, "\032");
     expect(&t, "mysh$ ");
@@ -106,6 +111,7 @@ static void stop_bg_fg(const char *path) {
     command(&t, "jobs");
     contains(&t, "Running");
     write_all(t.fd, "fg %+\n");
+    expect(&t, "\r\n");
     sleep_ms(150);
     write_all(t.fd, "\003");
     expect(&t, "mysh$ ");
@@ -134,6 +140,7 @@ static void background_reader(const char *path) {
     command(&t, "jobs");
     contains(&t, "Stopped");
     write_all(t.fd, "fg\n");
+    expect(&t, "\r\n");
     sleep_ms(100);
     write_all(t.fd, "terminal-input\n");
     expect(&t, "terminal-input\r\n");
@@ -144,13 +151,17 @@ static void background_reader(const char *path) {
 static void continuation(const char *path) {
     Terminal t = open_terminal(path);
     write_all(t.fd, "echo hello\\\n");
+    expect(&t, "\r\n");
     expect(&t, "> ");
     write_all(t.fd, "world\n");
+    expect(&t, "\r\n");
     expect(&t, "mysh$ ");
     contains(&t, "helloworld\r\n");
     write_all(t.fd, "echo \"first\n");
+    expect(&t, "\r\n");
     expect(&t, "> ");
     write_all(t.fd, "second\"\n");
+    expect(&t, "\r\n");
     expect(&t, "mysh$ ");
     contains(&t, "first\r\nsecond\r\n");
     close_terminal(&t);
@@ -173,6 +184,7 @@ static void markers(const char *path) {
 static void exit_warning(const char *path) {
     Terminal t = open_terminal(path);
     write_all(t.fd, "sleep 20\n");
+    expect(&t, "\r\n");
     sleep_ms(100);
     write_all(t.fd, "\032");
     expect(&t, "mysh$ ");
@@ -196,6 +208,148 @@ static void idle_reaping(const char *path) {
     contains(&t, "Done");
     close_terminal(&t);
 }
+static size_t children(Terminal *t, pid_t pids[8]) {
+    char file[128];
+    snprintf(file, sizeof(file), "/proc/%ld/task/%ld/children", (long)t->pid, (long)t->pid);
+    char *text = read_file(file), *p = text;
+    size_t n = 0;
+    while (*p) {
+        char *end;
+        long pid = strtol(p, &end, 10);
+        if (end == p)
+            break;
+        require(n < 8, "too many test children");
+        pids[n++] = (pid_t)pid;
+        p = end;
+    }
+    free(text);
+    return n;
+}
+static char process_state(pid_t pid, pid_t *group) {
+    char file[128], name[256], state;
+    long self, parent, pgid;
+    snprintf(file, sizeof(file), "/proc/%ld/stat", (long)pid);
+    FILE *f = fopen(file, "r");
+    require(f != NULL, "test process disappeared");
+    require(fscanf(f, "%ld %255s %c %ld %ld", &self, name, &state, &parent, &pgid) == 5,
+            "process stat");
+    fclose(f);
+    *group = (pid_t)pgid;
+    return state;
+}
+static void pipeline_signals(const char *path) {
+    Terminal t = open_terminal(path);
+    command(&t, "sleep 111 | sleep 222 | sleep 333 | sleep 444 &");
+    pid_t pids[8], group;
+    size_t count = children(&t, pids);
+    require(count == 4, "pipeline must have four direct children");
+    for (size_t i = 0; i < count; i++) {
+        (void)process_state(pids[i], &group);
+        require(group == pids[0], "pipeline must share one process group");
+    }
+    char line[128];
+    snprintf(line, sizeof(line), "kill -TSTP %ld", (long)pids[1]);
+    command(&t, line);
+    sleep_ms(100);
+    require(process_state(pids[1], &group) == 'T', "middle process stopped");
+    command(&t, "jobs; ps -j");
+    contains(&t, "Running");
+    command(&t, "kill -s TSTP %1; jobs; ps -j");
+    contains(&t, "Stopped");
+    for (size_t i = 0; i < count; i++)
+        require(process_state(pids[i], &group) == 'T', "group stop");
+    snprintf(line, sizeof(line), "kill -CONT %ld", (long)pids[1]);
+    command(&t, line);
+    sleep_ms(100);
+    command(&t, "jobs; ps -j");
+    contains(&t, "Running");
+    command(&t, "bg %1; jobs");
+    contains(&t, "Running");
+    for (size_t i = 0; i < count; i++)
+        require(process_state(pids[i], &group) != 'T', "bg resumes all");
+    write_all(t.fd, "fg %1\n");
+    expect(&t, "\r\n");
+    sleep_ms(100);
+    write_all(t.fd, "\032");
+    expect(&t, "mysh$ ");
+    contains(&t, "Stopped");
+    write_all(t.fd, "fg %1\n");
+    expect(&t, "\r\n");
+    sleep_ms(100);
+    write_all(t.fd, "\003");
+    expect(&t, "mysh$ ");
+    command(&t, "jobs");
+    require(!strstr(t.last, "Running") && !strstr(t.last, "Stopped"), "Ctrl-C removes job");
+    require(children(&t, pids) == 0, "no pipeline zombies");
+    write_all(t.fd, "sleep 111 | sleep 222 | sleep 333\n");
+    expect(&t, "\r\n");
+    sleep_ms(100);
+    write_all(t.fd, "\032");
+    expect(&t, "mysh$ ");
+    contains(&t, "Stopped");
+    command(&t, "kill %1; jobs");
+    require(!strstr(t.last, "Stopped") && !strstr(t.last, "Running"),
+            "TERM continues and terminates stopped group");
+    require(children(&t, pids) == 0, "terminated stopped children reaped");
+    command(&t, "sleep 777 | sleep 778 &");
+    command(&t, "kill %1; jobs; ps -j");
+    require(!strstr(t.last, "Running") && !strstr(t.last, "Stopped"), "terminate running group");
+    require(children(&t, pids) == 0, "running pipeline children gone");
+    write_all(t.fd, "sleep 100\n");
+    expect(&t, "\r\n");
+    sleep_ms(100);
+    write_all(t.fd, "\032");
+    expect(&t, "mysh$ ");
+    command(&t, "kill %1");
+    sleep_ms(100);
+    command(&t, "jobs");
+    require(children(&t, pids) == 0, "single stopped process terminated");
+    close_terminal(&t);
+}
+static void input_extensions(const char *path) {
+    Terminal t = open_terminal(path);
+    struct termios modes;
+    require(tcgetattr(t.fd, &modes) == 0 && !(modes.c_lflag & ICANON), "noncanonical prompt");
+    command(&t, "echo first");
+    contains(&t, "first\r\n");
+    command(&t, "echo second");
+    write_all(t.fd, "\033[A\033[A\n");
+    expect(&t, "\r\n");
+    expect(&t, "mysh$ ");
+    contains(&t, "first\r\n");
+    command(&t, "echo -n без_перевода_строки");
+    contains(&t, "без_перевода_строки\r\n");
+    command(&t, "nosuchcmd");
+    command(&t, "echo $?");
+    contains(&t, "127\r\n");
+    command(&t, "cat <<< \"строка из here-string\"");
+    contains(&t, "строка из here-string\r\n");
+    write_all(t.fd, "cat << end\n");
+    expect(&t, "\r\n");
+    expect(&t, "> ");
+    write_all(t.fd, "hello $?\n");
+    expect(&t, "\r\n");
+    expect(&t, "> ");
+    write_all(t.fd, "end\n");
+    expect(&t, "\r\n");
+    expect(&t, "mysh$ ");
+    contains(&t, "hello 0\r\n");
+    write_all(t.fd, "echo RE\t\n");
+    expect(&t, "\r\n");
+    expect(&t, "mysh$ ");
+    contains(&t, "README.md\r\n");
+    write_all(t.fd, "cat <<E\n");
+    expect(&t, "\r\n");
+    expect(&t, "> ");
+    write_all(t.fd, "\003");
+    expect(&t, "mysh$ ");
+    command(&t, "echo $?");
+    contains(&t, "130\r\n");
+    write_all(t.fd, "exit 3\n");
+    require(wait_timeout(t.pid, 8) == 3, "interactive exit 3");
+    t.pid = 0;
+    close_terminal(&t);
+}
 int main(int argc, char **argv) {
     long repeats = 1;
     if (argc == 2) {
@@ -206,14 +360,34 @@ int main(int argc, char **argv) {
         require(argc == 1, "usage: test-pty [repeat-count]");
     char *path = shell_path();
     for (long i = 0; i < repeats; i++) {
+        puts("RUN: stop_bg_fg");
+        fflush(stdout);
         stop_bg_fg(path);
+        puts("RUN: prompt_signals");
+        fflush(stdout);
         prompt_signals(path);
+        puts("RUN: background_reader");
+        fflush(stdout);
         background_reader(path);
+        puts("RUN: continuation");
+        fflush(stdout);
         continuation(path);
+        puts("RUN: markers");
+        fflush(stdout);
         markers(path);
+        puts("RUN: exit_warning");
+        fflush(stdout);
         exit_warning(path);
+        puts("RUN: idle_reaping");
+        fflush(stdout);
         idle_reaping(path);
-        printf("PASS: 7 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
+        puts("RUN: pipeline_signals");
+        fflush(stdout);
+        pipeline_signals(path);
+        puts("RUN: input_extensions");
+        fflush(stdout);
+        input_extensions(path);
+        printf("PASS: 9 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
         fflush(stdout);
     }
     free(path);

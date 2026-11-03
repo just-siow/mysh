@@ -8,6 +8,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <time.h>
 
 static Result shell(const char *path, const char *command, const char *input, const char *cwd) {
     char *args[] = {(char *)path, "-c", (char *)command, NULL};
@@ -68,7 +69,7 @@ static void invalid(const char *path) {
     const char *commands[] = {"echo before; echo $HOME",
                               "echo before; echo *",
                               "echo before; echo ~",
-                              "echo before; echo hi 2> out",
+                              "echo before; echo hi 2>&bad",
                               "echo before; cat << EOF",
                               "echo before; echo x &> out",
                               "echo before; echo x >| out",
@@ -220,7 +221,7 @@ static void builtins(const char *path) {
 static void dumps(const char *path) {
     char *tokens[] = {(char *)path, "--dump-tokens", "-c", "echo a\"b c\" | cat", NULL};
     Result r = run_program(tokens, NULL, NULL, 15);
-    require(strstr(r.out, "WORD [ab c]") != NULL, "token dump");
+    require(strstr(r.out, "WORD \"ab c\"") != NULL, "token dump");
     check(r, 0, NULL);
     char *ast[] = {(char *)path, "--dump-ast", "-c", "echo x && (echo y | cat)", NULL};
     r = run_program(ast, NULL, NULL, 15);
@@ -229,6 +230,72 @@ static void dumps(const char *path) {
             "AST dump");
     check(r, 0, NULL);
     puts("PASS: token and AST dumps");
+}
+static void extended(const char *path, const char *dir) {
+    const char *cases[] = {"echo hello | tr a-z A-Z",
+                           "false || echo \"сработало ||\"",
+                           "false; echo $?; true; echo $?",
+                           "nosuchcmd; echo $?",
+                           "false; echo \"$?\" '$?' \\$? x$?y",
+                           "false; (echo $?; true; echo $?); echo $?",
+                           "false; echo $? | cat",
+                           "cat <<< \"строка из here-string\"",
+                           "false; cat <<< \"$?\"",
+                           "cat <<< ''",
+                           "cat <<end\nстрока | (jobs)\nend\n",
+                           "false; cat <<E\n$? \\$?\nE\n",
+                           "false; cat <<'E'\n$?\nE\n",
+                           "cat <<A <<B\none\nA\ntwo\nB\n",
+                           "(cat <<E\ninside\nE\n) | tr a-z A-Z",
+                           "echo one 3>&1 1>&2 2>&3; echo restored",
+                           "echo hidden 1>&-; echo restored",
+                           "exit 3",
+                           NULL};
+    for (size_t i = 0; cases[i]; i++) {
+        char *args[] = {"bash", "--noprofile", "--norc", "-c", (char *)cases[i], NULL};
+        Result ref = run_program(args, NULL, dir, 15);
+        Result actual = shell(path, cases[i], NULL, dir);
+        if (actual.status != ref.status || strcmp(actual.out, ref.out))
+            fprintf(stderr, "Extended case: %s\n", cases[i]);
+        check(actual, ref.status, ref.out);
+        result_free(&ref);
+    }
+    Result r = shell(path, "ls /nonexistent > errors 2>&1; cat errors", NULL, dir);
+    require(!*r.err && strstr(r.out, "nonexistent"), "stderr duplicated into file");
+    check(r, 0, NULL);
+    check(shell(path, "echo x 2> errors; echo after; cat errors", NULL, dir), 0, "x\nafter\n");
+    check(shell(path, "false; echo status > result$?; cat result1", NULL, dir), 0, "status\n");
+    check(shell(path, NULL, "cat <<E\nstdin body\nE\necho done\n", dir), 0, "stdin body\ndone\n");
+    check(shell(path, NULL, "cat <<E\nunfinished\n", dir), 2, "");
+    size_t length = 200000;
+    char *large = malloc(length + 40);
+    require(large != NULL, "large body allocation");
+    strcpy(large, "cat <<E | wc -c\n");
+    size_t prefix = strlen(large);
+    memset(large + prefix, 'a', length);
+    strcpy(large + prefix + length, "\nE\n");
+    check(shell(path, NULL, large, dir), 0, "200001\n");
+    free(large);
+    struct timespec before, after;
+    require(clock_gettime(CLOCK_MONOTONIC, &before) == 0, "clock");
+    check(shell(path, "sleep 3 | sleep 1 & wait %1", NULL, dir), 0, "");
+    require(clock_gettime(CLOCK_MONOTONIC, &after) == 0, "clock");
+    double elapsed = after.tv_sec - before.tv_sec + (after.tv_nsec - before.tv_nsec) / 1e9;
+    require(elapsed >= 2.8 && elapsed < 10, "wait must await all pipeline stages");
+    check(shell(path, "sleep 777 | sleep 778 & kill %1; wait %1", NULL, dir), 143, "");
+    for (int i = 0; i < 20; i++) {
+        Result immediate = shell(path, "sleep 777 | sleep 778 & kill %1; jobs", NULL, dir);
+        require(!strstr(immediate.out, "Running") && !strstr(immediate.out, "Stopped"),
+                "jobs immediately after kill must reflect termination");
+        check(immediate, 0, NULL);
+    }
+    const char *files[] = {"errors", "result1"};
+    for (size_t i = 0; i < 2; i++) {
+        char file[512];
+        snprintf(file, sizeof(file), "%s/%s", dir, files[i]);
+        require(unlink(file) == 0, "remove extended fixture");
+    }
+    puts("PASS: extended syntax execution, large here-doc and whole-pipeline wait");
 }
 int main(void) {
     char *path = shell_path();
@@ -245,6 +312,7 @@ int main(void) {
     background(path);
     builtins(path);
     dumps(path);
+    extended(path, dir);
     check(shell(path, "seq 1 100000 | cat | cat | wc -l", NULL, NULL), 0, "100000\n");
     char chain[1024] = "echo pass";
     for (int i = 0; i < 80; i++)
@@ -259,6 +327,6 @@ int main(void) {
     }
     require(rmdir(dir) == 0, "remove test directory");
     free(path);
-    puts("PASS: all 11 functional groups (C)");
+    puts("PASS: all 12 functional groups (C)");
     return 0;
 }

@@ -5,6 +5,10 @@
 typedef struct Redirect {
     Kind kind;
     char *path;
+    int fd, explicit_fd;
+    char *status;
+    char *body;
+    int expand_body;
     struct Redirect *next;
 } Redirect;
 typedef enum { SIMPLE, SUB, PIPELINE, BOTH, EITHER, SEQUENCE, BACKGROUND } NodeKind;
@@ -12,6 +16,7 @@ typedef struct Node {
     NodeKind kind;
     struct Node *left, *right;
     char **argv;
+    char **arg_status;
     size_t argc;
     Redirect *redir;
 } Node;

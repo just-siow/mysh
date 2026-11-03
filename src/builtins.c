@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <errno.h>
 #include <limits.h>
+#include <time.h>
 int builtin_known(const char *s) {
     const char *names[] = {"cd", "pwd", "echo", "help", "exit", "jobs",
                            "fg", "bg",  "kill", "wait", NULL};
@@ -46,6 +47,29 @@ static int signal_number(const char *s) {
         if (!strcmp(s, names[i].name))
             return names[i].value;
     return -1;
+}
+/* Reconcile fast signal transitions before a following jobs command.
+   A trapped/ignored signal must not make kill wait indefinitely. */
+static void settle_signals(Jobs *j, Job **targets, size_t count, int sig) {
+    int stopping = sig == SIGSTOP || sig == SIGTSTP || sig == SIGTTIN || sig == SIGTTOU;
+    int ending = sig == SIGTERM || sig == SIGHUP || sig == SIGKILL;
+    if (!stopping && !ending)
+        return;
+    for (int attempt = 0; attempt < 100; attempt++) {
+        jobs_poll(j);
+        int pending = 0;
+        for (size_t i = 0; i < count; i++) {
+            int state = job_state(targets[i]);
+            if (ending ? state != 2 : state == 0)
+                pending = 1;
+        }
+        if (!pending)
+            return;
+        struct timespec delay = {0, 2000000};
+        while (nanosleep(&delay, &delay) < 0 && errno == EINTR) {
+        }
+    }
+    jobs_poll(j);
 }
 int builtin_run(Shell *sh, char **a, size_t c) {
     const char *name = a[0];
@@ -172,9 +196,12 @@ int builtin_run(Shell *sh, char **a, size_t c) {
         if (sig < 0 || i == c)
             return usage(name);
         int result = 0;
+        Job **targets = mem((c - i) * sizeof(*targets));
+        size_t target_count = 0;
         jobs_poll(j);
         for (; i < c; i++) {
             pid_t pid;
+            Job *target_job = NULL;
             long n;
             if (a[i][0] == '%') {
                 Job *p = jobs_find(j, a[i]);
@@ -184,14 +211,30 @@ int builtin_run(Shell *sh, char **a, size_t c) {
                     continue;
                 }
                 pid = -p->pgid;
+                target_job = p;
             } else if (!number(a[i], &n) || n < INT_MIN || n > INT_MAX) {
                 result = usage(name);
                 continue;
             } else
                 pid = (pid_t)n;
-            if (kill(pid, sig) < 0)
+            if (kill(pid, sig) < 0) {
                 result = syserror(name);
+                continue;
+            }
+            if (target_job)
+                targets[target_count++] = target_job;
+            if (target_job && (sig == SIGTERM || sig == SIGHUP)) {
+                /* A stopped process cannot act on TERM until continued. */
+                if (kill(pid, SIGCONT) < 0 && errno != ESRCH)
+                    result = syserror(name);
+                for (size_t k = 0; k < target_job->count; k++)
+                    target_job->procs[k].stopped = 0;
+            } else if (target_job && sig == SIGCONT)
+                for (size_t k = 0; k < target_job->count; k++)
+                    target_job->procs[k].stopped = 0;
         }
+        settle_signals(j, targets, target_count, sig);
+        free(targets);
         return result;
     }
     if (!strcmp(name, "wait")) {
