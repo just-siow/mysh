@@ -350,6 +350,38 @@ static void input_extensions(const char *path) {
     t.pid = 0;
     close_terminal(&t);
 }
+static void mixed_pipeline(const char *path) {
+    Terminal t = open_terminal(path);
+    write_all(t.fd, "sleep 100 | true\n");
+    expect(&t, "\r\n");
+    sleep_ms(200);
+    write_all(t.fd, "\032");
+    expect(&t, "mysh$ ");
+    contains(&t, "Stopped");
+    command(&t, "echo $?");
+    char status[32];
+    snprintf(status, sizeof(status), "%d\r\n", 128 + SIGTSTP);
+    contains(&t, status);
+    command(&t, "jobs");
+    contains(&t, "Stopped");
+    command(&t, "kill %1; jobs");
+    pid_t pids[8];
+    require(children(&t, pids) == 0, "mixed pipeline cleaned");
+    command(&t, "stty -echo");
+    command(&t, "echo alive");
+    contains(&t, "alive\r\n");
+    write_all(t.fd, "sleep 100\n");
+    expect(&t, "\r\n");
+    sleep_ms(100);
+    struct termios modes;
+    require(tcgetattr(t.fd, &modes) == 0 && (modes.c_lflag & ICANON) && (modes.c_lflag & ECHO),
+            "foreground terminal modes restored");
+    write_all(t.fd, "\003");
+    expect(&t, "mysh$ ");
+    command(&t, "echo $?");
+    contains(&t, "130\r\n");
+    close_terminal(&t);
+}
 int main(int argc, char **argv) {
     long repeats = 1;
     if (argc == 2) {
@@ -387,7 +419,10 @@ int main(int argc, char **argv) {
         puts("RUN: input_extensions");
         fflush(stdout);
         input_extensions(path);
-        printf("PASS: 9 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
+        puts("RUN: mixed_pipeline");
+        fflush(stdout);
+        mixed_pipeline(path);
+        printf("PASS: 10 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
         fflush(stdout);
     }
     free(path);

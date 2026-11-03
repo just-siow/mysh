@@ -75,6 +75,11 @@ int job_state(const Job *j) {
 int job_status(const Job *j) {
     if (!j->count)
         return 1;
+    /* A stopped job can have an already-exited last pipeline stage. */
+    if (job_state(j) == 1)
+        for (size_t i = j->count; i > 0; i--)
+            if (!j->procs[i - 1].done && j->procs[i - 1].stopped)
+                return 128 + WSTOPSIG(j->procs[i - 1].status);
     int s = j->procs[j->count - 1].status;
     return WIFEXITED(s)     ? WEXITSTATUS(s)
            : WIFSIGNALED(s) ? 128 + WTERMSIG(s)

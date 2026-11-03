@@ -297,6 +297,43 @@ static void extended(const char *path, const char *dir) {
     }
     puts("PASS: extended syntax execution, large here-doc and whole-pipeline wait");
 }
+static void complex_regressions(const char *path, const char *dir) {
+    const char *cases[] = {"sh -c 'printf out; printf err >&2' >order 2>&1; cat order",
+                           "sh -c 'printf out; printf err >&2' 2>&1 >order; cat order",
+                           "echo hi > 2 >order; cat order",
+                           "echo hi 3>extra 1>&3; echo restored; cat extra",
+                           "echo hidden 1>&9; echo after; echo $?",
+                           "echo hidden >&-; echo $?",
+                           "cat 3<<< hello <&3",
+                           "false || (cat <<< \"$?\" | tr 1 X)",
+                           "cat <<A | cat <<B\nfirst\nA\nsecond\nB\n",
+                           "cat <<'E F'\nE\n| ( ) ; # $HOME $?\nE F\n",
+                           "cat <<''\n\n",
+                           "false && cat <<E\nskipped\nE\necho $?",
+                           "cat <<E\nlast\nE",
+                           "cat <<E\none\\\ntwo\nE\n",
+                           "(cat <<E\ninner\nE\n) >order; cat order",
+                           "sleep 0.1 | sh -c 'exit 7' & wait %1; echo $?",
+                           "false | true; echo $?; true | false; echo $?",
+                           "sleep 0.05 & sleep 0.02 & wait %2; wait %1; echo $?",
+                           NULL};
+    for (size_t i = 0; cases[i]; i++) {
+        char *args[] = {"bash", "--noprofile", "--norc", "-c", (char *)cases[i], NULL};
+        Result ref = run_program(args, NULL, dir, 15);
+        Result actual = shell(path, cases[i], NULL, dir);
+        if (actual.status != ref.status || strcmp(actual.out, ref.out))
+            fprintf(stderr, "Complex case: %s\n", cases[i]);
+        check(actual, ref.status, ref.out);
+        result_free(&ref);
+    }
+    const char *files[] = {"order", "extra", "2"};
+    for (size_t i = 0; i < 3; i++) {
+        char file[512];
+        snprintf(file, sizeof(file), "%s/%s", dir, files[i]);
+        require(unlink(file) == 0, "remove complex fixture");
+    }
+    puts("PASS: 18 complex comparisons: redirection order, heredoc and pipeline statuses");
+}
 int main(void) {
     char *path = shell_path();
     char dir[] = "/tmp/mysh-tests-XXXXXX";
@@ -313,6 +350,7 @@ int main(void) {
     builtins(path);
     dumps(path);
     extended(path, dir);
+    complex_regressions(path, dir);
     check(shell(path, "seq 1 100000 | cat | cat | wc -l", NULL, NULL), 0, "100000\n");
     char chain[1024] = "echo pass";
     for (int i = 0; i < 80; i++)
@@ -327,6 +365,6 @@ int main(void) {
     }
     require(rmdir(dir) == 0, "remove test directory");
     free(path);
-    puts("PASS: all 12 functional groups (C)");
+    puts("PASS: all 13 functional groups (C)");
     return 0;
 }

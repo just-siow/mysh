@@ -1,4 +1,4 @@
-mysh validation, C-only test suite; Unix time: 1793719427
+mysh validation, C-only test suite; Unix time: 1793730650
 
 $ gcc --version
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
@@ -36,8 +36,9 @@ PASS: background wait, kill and job ID reuse
 PASS: builtins and inherited environment
 PASS: token and AST dumps
 PASS: extended syntax execution, large here-doc and whole-pipeline wait
+PASS: 18 complex comparisons: redirection order, heredoc and pipeline statuses
 PASS: large and 81-stage pipelines
-PASS: all 12 functional groups (C)
+PASS: all 13 functional groups (C)
 ./tests/bin/test-pty
 RUN: stop_bg_fg
 RUN: prompt_signals
@@ -48,7 +49,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 1/1
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 1/1
 make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
 EXIT: 0
 
@@ -87,8 +89,9 @@ PASS: background wait, kill and job ID reuse
 PASS: builtins and inherited environment
 PASS: token and AST dumps
 PASS: extended syntax execution, large here-doc and whole-pipeline wait
+PASS: 18 complex comparisons: redirection order, heredoc and pipeline statuses
 PASS: large and 81-stage pipelines
-PASS: all 12 functional groups (C)
+PASS: all 13 functional groups (C)
 ./tests/bin/test-pty
 RUN: stop_bg_fg
 RUN: prompt_signals
@@ -99,7 +102,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 1/1
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 1/1
 make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
 EXIT: 0
 
@@ -134,8 +138,9 @@ PASS: background wait, kill and job ID reuse
 PASS: builtins and inherited environment
 PASS: token and AST dumps
 PASS: extended syntax execution, large here-doc and whole-pipeline wait
+PASS: 18 complex comparisons: redirection order, heredoc and pipeline statuses
 PASS: large and 81-stage pipelines
-PASS: all 12 functional groups (C)
+PASS: all 13 functional groups (C)
 gcc -D_POSIX_C_SOURCE=200809L -std=c2x -Wall -Wextra -Wpedantic -O2 tests/test_pty.c tests/test_common.c -o tests/bin/test-pty
 ./tests/bin/test-pty
 RUN: stop_bg_fg
@@ -147,7 +152,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 1/1
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 1/1
 make[1]: Leaving directory '/mnt/c/Users/adusss/Documents/mysh-project'
 EXIT: 0
 
@@ -174,7 +180,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 1/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 1/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -184,7 +191,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 2/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 2/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -194,7 +202,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 3/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 3/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -204,7 +213,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 4/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 4/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -214,7 +224,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 5/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 5/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -224,7 +235,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 6/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 6/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -234,7 +246,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 7/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 7/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -244,7 +257,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 8/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 8/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -254,7 +268,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 9/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 9/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -264,7 +279,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 10/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 10/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -274,7 +290,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 11/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 11/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -284,7 +301,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 12/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 12/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -294,7 +312,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 13/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 13/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -304,7 +323,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 14/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 14/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -314,7 +334,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 15/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 15/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -324,7 +345,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 16/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 16/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -334,7 +356,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 17/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 17/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -344,7 +367,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 18/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 18/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -354,7 +378,8 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 19/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 19/20
 RUN: stop_bg_fg
 RUN: prompt_signals
 RUN: background_reader
@@ -364,184 +389,185 @@ RUN: exit_warning
 RUN: idle_reaping
 RUN: pipeline_signals
 RUN: input_extensions
-PASS: 9 PTY groups (C), repetition 20/20
+RUN: mixed_pipeline
+PASS: 10 PTY groups (C), repetition 20/20
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi | cat; (cd /; pwd); sleep 0.01 & wait
 hi
 /
-==3969== Memcheck, a memory error detector
-==3969== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3969== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3969== Command: ./mysh -c echo\ hi\ |\ cat;\ (cd\ /;\ pwd);\ sleep\ 0.01\ &\ wait
-==3969== 
-==3970== 
-==3970== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3970== 
-==3970== HEAP SUMMARY:
-==3970==     in use at exit: 2,439 bytes in 70 blocks
-==3970==   total heap usage: 132 allocs, 62 frees, 25,236 bytes allocated
-==3970== 
-==3970== LEAK SUMMARY:
-==3970==    definitely lost: 0 bytes in 0 blocks
-==3970==    indirectly lost: 0 bytes in 0 blocks
-==3970==      possibly lost: 0 bytes in 0 blocks
-==3970==    still reachable: 2,439 bytes in 70 blocks
-==3970==         suppressed: 0 bytes in 0 blocks
-==3970== Reachable blocks (those to which a pointer was found) are not shown.
-==3970== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==3970== 
-==3970== For lists of detected and suppressed errors, rerun with: -s
-==3970== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==3972== 
-==3972== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3972== 
-==3972== HEAP SUMMARY:
-==3972==     in use at exit: 2,439 bytes in 70 blocks
-==3972==   total heap usage: 154 allocs, 84 frees, 25,772 bytes allocated
-==3972== 
-==3972== LEAK SUMMARY:
-==3972==    definitely lost: 0 bytes in 0 blocks
-==3972==    indirectly lost: 0 bytes in 0 blocks
-==3972==      possibly lost: 0 bytes in 0 blocks
-==3972==    still reachable: 2,439 bytes in 70 blocks
-==3972==         suppressed: 0 bytes in 0 blocks
-==3972== Reachable blocks (those to which a pointer was found) are not shown.
-==3972== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==3972== 
-==3972== For lists of detected and suppressed errors, rerun with: -s
-==3972== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-[1] 3973
-==3969== 
-==3969== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3969== 
-==3969== HEAP SUMMARY:
-==3969==     in use at exit: 0 bytes in 0 blocks
-==3969==   total heap usage: 159 allocs, 159 frees, 21,609 bytes allocated
-==3969== 
-==3969== All heap blocks were freed -- no leaks are possible
-==3969== 
-==3969== For lists of detected and suppressed errors, rerun with: -s
-==3969== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4470== Memcheck, a memory error detector
+==4470== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4470== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4470== Command: ./mysh -c echo\ hi\ |\ cat;\ (cd\ /;\ pwd);\ sleep\ 0.01\ &\ wait
+==4470== 
+==4471== 
+==4471== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4471== 
+==4471== HEAP SUMMARY:
+==4471==     in use at exit: 2,439 bytes in 70 blocks
+==4471==   total heap usage: 132 allocs, 62 frees, 25,236 bytes allocated
+==4471== 
+==4471== LEAK SUMMARY:
+==4471==    definitely lost: 0 bytes in 0 blocks
+==4471==    indirectly lost: 0 bytes in 0 blocks
+==4471==      possibly lost: 0 bytes in 0 blocks
+==4471==    still reachable: 2,439 bytes in 70 blocks
+==4471==         suppressed: 0 bytes in 0 blocks
+==4471== Reachable blocks (those to which a pointer was found) are not shown.
+==4471== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4471== 
+==4471== For lists of detected and suppressed errors, rerun with: -s
+==4471== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4473== 
+==4473== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4473== 
+==4473== HEAP SUMMARY:
+==4473==     in use at exit: 2,439 bytes in 70 blocks
+==4473==   total heap usage: 154 allocs, 84 frees, 25,772 bytes allocated
+==4473== 
+==4473== LEAK SUMMARY:
+==4473==    definitely lost: 0 bytes in 0 blocks
+==4473==    indirectly lost: 0 bytes in 0 blocks
+==4473==      possibly lost: 0 bytes in 0 blocks
+==4473==    still reachable: 2,439 bytes in 70 blocks
+==4473==         suppressed: 0 bytes in 0 blocks
+==4473== Reachable blocks (those to which a pointer was found) are not shown.
+==4473== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4473== 
+==4473== For lists of detected and suppressed errors, rerun with: -s
+==4473== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[1] 4474
+==4470== 
+==4470== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4470== 
+==4470== HEAP SUMMARY:
+==4470==     in use at exit: 0 bytes in 0 blocks
+==4470==   total heap usage: 159 allocs, 159 frees, 21,609 bytes allocated
+==4470== 
+==4470== All heap blocks were freed -- no leaks are possible
+==4470== 
+==4470== For lists of detected and suppressed errors, rerun with: -s
+==4470== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
-$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi > /tmp/mysh-valgrind-rk2LAe/out; cat < /tmp/mysh-valgrind-rk2LAe/out | cat; echo restored
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi > /tmp/mysh-valgrind-q1ua6c/out; cat < /tmp/mysh-valgrind-q1ua6c/out | cat; echo restored
 hi
 restored
-==3974== Memcheck, a memory error detector
-==3974== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3974== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3974== Command: ./mysh -c echo\ hi\ \>\ /tmp/mysh-valgrind-rk2LAe/out;\ cat\ \<\ /tmp/mysh-valgrind-rk2LAe/out\ |\ cat;\ echo\ restored
-==3974== 
-==3974== 
-==3974== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3974== 
-==3974== HEAP SUMMARY:
-==3974==     in use at exit: 0 bytes in 0 blocks
-==3974==   total heap usage: 121 allocs, 121 frees, 23,044 bytes allocated
-==3974== 
-==3974== All heap blocks were freed -- no leaks are possible
-==3974== 
-==3974== For lists of detected and suppressed errors, rerun with: -s
-==3974== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4475== Memcheck, a memory error detector
+==4475== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4475== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4475== Command: ./mysh -c echo\ hi\ \>\ /tmp/mysh-valgrind-q1ua6c/out;\ cat\ \<\ /tmp/mysh-valgrind-q1ua6c/out\ |\ cat;\ echo\ restored
+==4475== 
+==4475== 
+==4475== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4475== 
+==4475== HEAP SUMMARY:
+==4475==     in use at exit: 0 bytes in 0 blocks
+==4475==   total heap usage: 121 allocs, 121 frees, 23,044 bytes allocated
+==4475== 
+==4475== All heap blocks were freed -- no leaks are possible
+==4475== 
+==4475== For lists of detected and suppressed errors, rerun with: -s
+==4475== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo before; echo x |
-==3977== Memcheck, a memory error detector
-==3977== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3977== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3977== Command: ./mysh -c echo\ before;\ echo\ x\ |
-==3977== 
+==4478== Memcheck, a memory error detector
+==4478== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4478== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4478== Command: ./mysh -c echo\ before;\ echo\ x\ |
+==4478== 
 mysh: syntax: byte 21: expected command
-==3977== 
-==3977== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3977== 
-==3977== HEAP SUMMARY:
-==3977==     in use at exit: 0 bytes in 0 blocks
-==3977==   total heap usage: 62 allocs, 62 frees, 12,899 bytes allocated
-==3977== 
-==3977== All heap blocks were freed -- no leaks are possible
-==3977== 
-==3977== For lists of detected and suppressed errors, rerun with: -s
-==3977== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4478== 
+==4478== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4478== 
+==4478== HEAP SUMMARY:
+==4478==     in use at exit: 0 bytes in 0 blocks
+==4478==   total heap usage: 62 allocs, 62 frees, 12,899 bytes allocated
+==4478== 
+==4478== All heap blocks were freed -- no leaks are possible
+==4478== 
+==4478== For lists of detected and suppressed errors, rerun with: -s
+==4478== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 2
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hello > /definitely-missing-mysh/out
-==3978== Memcheck, a memory error detector
-==3978== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3978== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3978== Command: ./mysh -c echo\ hello\ \>\ /definitely-missing-mysh/out
-==3978== 
+==4479== Memcheck, a memory error detector
+==4479== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4479== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4479== Command: ./mysh -c echo\ hello\ \>\ /definitely-missing-mysh/out
+==4479== 
 mysh: /definitely-missing-mysh/out: No such file or directory
-==3978== 
-==3978== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3978== 
-==3978== HEAP SUMMARY:
-==3978==     in use at exit: 0 bytes in 0 blocks
-==3978==   total heap usage: 52 allocs, 52 frees, 12,190 bytes allocated
-==3978== 
-==3978== All heap blocks were freed -- no leaks are possible
-==3978== 
-==3978== For lists of detected and suppressed errors, rerun with: -s
-==3978== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4479== 
+==4479== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4479== 
+==4479== HEAP SUMMARY:
+==4479==     in use at exit: 0 bytes in 0 blocks
+==4479==   total heap usage: 52 allocs, 52 frees, 12,190 bytes allocated
+==4479== 
+==4479== All heap blocks were freed -- no leaks are possible
+==4479== 
+==4479== For lists of detected and suppressed errors, rerun with: -s
+==4479== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 1
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c nonexistent_mysh_command
-==3979== Memcheck, a memory error detector
-==3979== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3979== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3979== Command: ./mysh -c nonexistent_mysh_command
-==3979== 
+==4480== Memcheck, a memory error detector
+==4480== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4480== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4480== Command: ./mysh -c nonexistent_mysh_command
+==4480== 
 mysh: nonexistent_mysh_command: No such file or directory
-==3980== 
-==3980== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3980== 
-==3980== HEAP SUMMARY:
-==3980==     in use at exit: 358 bytes in 11 blocks
-==3980==   total heap usage: 74 allocs, 63 frees, 13,883 bytes allocated
-==3980== 
-==3980== LEAK SUMMARY:
-==3980==    definitely lost: 0 bytes in 0 blocks
-==3980==    indirectly lost: 0 bytes in 0 blocks
-==3980==      possibly lost: 0 bytes in 0 blocks
-==3980==    still reachable: 358 bytes in 11 blocks
-==3980==         suppressed: 0 bytes in 0 blocks
-==3980== Reachable blocks (those to which a pointer was found) are not shown.
-==3980== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==3980== 
-==3980== For lists of detected and suppressed errors, rerun with: -s
-==3980== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==3979== 
-==3979== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3979== 
-==3979== HEAP SUMMARY:
-==3979==     in use at exit: 0 bytes in 0 blocks
-==3979==   total heap usage: 40 allocs, 40 frees, 11,367 bytes allocated
-==3979== 
-==3979== All heap blocks were freed -- no leaks are possible
-==3979== 
-==3979== For lists of detected and suppressed errors, rerun with: -s
-==3979== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4481== 
+==4481== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4481== 
+==4481== HEAP SUMMARY:
+==4481==     in use at exit: 358 bytes in 11 blocks
+==4481==   total heap usage: 74 allocs, 63 frees, 13,883 bytes allocated
+==4481== 
+==4481== LEAK SUMMARY:
+==4481==    definitely lost: 0 bytes in 0 blocks
+==4481==    indirectly lost: 0 bytes in 0 blocks
+==4481==      possibly lost: 0 bytes in 0 blocks
+==4481==    still reachable: 358 bytes in 11 blocks
+==4481==         suppressed: 0 bytes in 0 blocks
+==4481== Reachable blocks (those to which a pointer was found) are not shown.
+==4481== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4481== 
+==4481== For lists of detected and suppressed errors, rerun with: -s
+==4481== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4480== 
+==4480== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4480== 
+==4480== HEAP SUMMARY:
+==4480==     in use at exit: 0 bytes in 0 blocks
+==4480==   total heap usage: 40 allocs, 40 frees, 11,367 bytes allocated
+==4480== 
+==4480== All heap blocks were freed -- no leaks are possible
+==4480== 
+==4480== For lists of detected and suppressed errors, rerun with: -s
+==4480== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 127
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c sh -c 'exit 7' & wait %1
-==3981== Memcheck, a memory error detector
-==3981== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3981== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3981== Command: ./mysh -c sh\ -c\ 'exit\ 7'\ &\ wait\ %1
-==3981== 
-[1] 3982
-==3981== 
-==3981== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3981== 
-==3981== HEAP SUMMARY:
-==3981==     in use at exit: 0 bytes in 0 blocks
-==3981==   total heap usage: 86 allocs, 86 frees, 13,262 bytes allocated
-==3981== 
-==3981== All heap blocks were freed -- no leaks are possible
-==3981== 
-==3981== For lists of detected and suppressed errors, rerun with: -s
-==3981== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4482== Memcheck, a memory error detector
+==4482== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4482== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4482== Command: ./mysh -c sh\ -c\ 'exit\ 7'\ &\ wait\ %1
+==4482== 
+[1] 4483
+==4482== 
+==4482== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4482== 
+==4482== HEAP SUMMARY:
+==4482==     in use at exit: 0 bytes in 0 blocks
+==4482==   total heap usage: 86 allocs, 86 frees, 13,262 bytes allocated
+==4482== 
+==4482== All heap blocks were freed -- no leaks are possible
+==4482== 
+==4482== For lists of detected and suppressed errors, rerun with: -s
+==4482== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 7
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c false; echo $?; cat <<< "$?"; cat <<E
@@ -551,64 +577,64 @@ E
 1
 0
 0
-==3983== Memcheck, a memory error detector
-==3983== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3983== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3983== Command: ./mysh -c false;\ echo\ $?;\ cat\ \<\<\<\ "$?";\ cat\ \<\<E_$?_E_
-==3983== 
-==3983== 
-==3983== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3983== 
-==3983== HEAP SUMMARY:
-==3983==     in use at exit: 0 bytes in 0 blocks
-==3983==   total heap usage: 129 allocs, 129 frees, 22,504 bytes allocated
-==3983== 
-==3983== All heap blocks were freed -- no leaks are possible
-==3983== 
-==3983== For lists of detected and suppressed errors, rerun with: -s
-==3983== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4484== Memcheck, a memory error detector
+==4484== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4484== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4484== Command: ./mysh -c false;\ echo\ $?;\ cat\ \<\<\<\ "$?";\ cat\ \<\<E_$?_E_
+==4484== 
+==4484== 
+==4484== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4484== 
+==4484== HEAP SUMMARY:
+==4484==     in use at exit: 0 bytes in 0 blocks
+==4484==   total heap usage: 129 allocs, 129 frees, 22,504 bytes allocated
+==4484== 
+==4484== All heap blocks were freed -- no leaks are possible
+==4484== 
+==4484== For lists of detected and suppressed errors, rerun with: -s
+==4484== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo x 2>&1; echo y 3>&1 1>&3; echo restored
 x
 y
 restored
-==3987== Memcheck, a memory error detector
-==3987== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3987== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3987== Command: ./mysh -c echo\ x\ 2\>&1;\ echo\ y\ 3\>&1\ 1\>&3;\ echo\ restored
-==3987== 
-==3987== 
-==3987== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3987== 
-==3987== HEAP SUMMARY:
-==3987==     in use at exit: 0 bytes in 0 blocks
-==3987==   total heap usage: 121 allocs, 121 frees, 25,986 bytes allocated
-==3987== 
-==3987== All heap blocks were freed -- no leaks are possible
-==3987== 
-==3987== For lists of detected and suppressed errors, rerun with: -s
-==3987== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4488== Memcheck, a memory error detector
+==4488== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4488== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4488== Command: ./mysh -c echo\ x\ 2\>&1;\ echo\ y\ 3\>&1\ 1\>&3;\ echo\ restored
+==4488== 
+==4488== 
+==4488== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4488== 
+==4488== HEAP SUMMARY:
+==4488==     in use at exit: 0 bytes in 0 blocks
+==4488==   total heap usage: 121 allocs, 121 frees, 25,986 bytes allocated
+==4488== 
+==4488== All heap blocks were freed -- no leaks are possible
+==4488== 
+==4488== For lists of detected and suppressed errors, rerun with: -s
+==4488== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo x 2>&bad
-==3988== Memcheck, a memory error detector
-==3988== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==3988== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==3988== Command: ./mysh -c echo\ x\ 2\>&bad
-==3988== 
+==4489== Memcheck, a memory error detector
+==4489== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4489== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4489== Command: ./mysh -c echo\ x\ 2\>&bad
+==4489== 
 mysh: syntax: byte 13: expected descriptor number or '-' after duplication
-==3988== 
-==3988== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==3988== 
-==3988== HEAP SUMMARY:
-==3988==     in use at exit: 0 bytes in 0 blocks
-==3988==   total heap usage: 48 allocs, 48 frees, 12,193 bytes allocated
-==3988== 
-==3988== All heap blocks were freed -- no leaks are possible
-==3988== 
-==3988== For lists of detected and suppressed errors, rerun with: -s
-==3988== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==4489== 
+==4489== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==4489== 
+==4489== HEAP SUMMARY:
+==4489==     in use at exit: 0 bytes in 0 blocks
+==4489==   total heap usage: 48 allocs, 48 frees, 12,193 bytes allocated
+==4489== 
+==4489== All heap blocks were freed -- no leaks are possible
+==4489== 
+==4489== For lists of detected and suppressed errors, rerun with: -s
+==4489== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 2
 
-PASS: C-only tests; GCC, Clang C23, 12 functional groups, 9 PTY groups, 20 PTY repeats, static analysis, ASan/UBSan, Valgrind.
+PASS: C-only tests; GCC, Clang C23, 13 functional groups, 10 PTY groups, 20 PTY repeats, static analysis, ASan/UBSan, Valgrind.

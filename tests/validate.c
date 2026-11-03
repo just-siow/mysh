@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
     valgrind(log, "false; echo $?; cat <<< \"$?\"; cat <<E\n$?\nE\n", 0);
     valgrind(log, "echo x 2>&1; echo y 3>&1 1>&3; echo restored", 0);
     valgrind(log, "echo x 2>&bad", 2);
-    fputs("\nPASS: C-only tests; GCC, Clang C23, 12 functional groups, 9 PTY groups, 20 PTY "
+    fputs("\nPASS: C-only tests; GCC, Clang C23, 13 functional groups, 10 PTY groups, 20 PTY "
           "repeats, static analysis, ASan/UBSan, Valgrind.\n",
           log);
     require(fclose(log) == 0, "close validation log");
