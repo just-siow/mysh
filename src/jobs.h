@@ -1,30 +1,29 @@
-/* Job table owns process status, terminal handoff and child collection. */
 #ifndef JOBS_H
 #define JOBS_H
 #include <sys/types.h>
 #include <termios.h>
 #include <stddef.h>
 typedef struct {
-    pid_t pid;
-    int status, done, stopped;
+	pid_t pid;
+	int status, done, stopped;
 } Process;
 typedef struct Job {
-    int id, background, notified;
-    unsigned long order;
-    pid_t pgid;
-    char *label;
-    Process *procs;
-    size_t count;
-    struct termios modes;
-    int has_modes;
-    struct Job *next;
+	int id, background, notified;
+	unsigned long order;
+	pid_t pgid;
+	char *label;
+	Process *procs;
+	size_t count;
+	struct termios modes;
+	int has_modes;
+	struct Job *next;
 } Job;
 typedef struct {
-    Job *head;
-    unsigned long clock;
-    int interactive, tty;
-    pid_t shell_pgid;
-    struct termios modes;
+	Job *head;
+	unsigned long clock;
+	int interactive, tty;
+	pid_t shell_pgid;
+	struct termios modes;
 } Jobs;
 int jobs_init(Jobs *j, int interactive);
 Job *jobs_add(Jobs *j, const char *label, int background);

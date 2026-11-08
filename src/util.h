@@ -1,4 +1,3 @@
-/* Checked allocation and diagnostics shared by modules. */
 #ifndef UTIL_H
 #define UTIL_H
 #include <stddef.h>

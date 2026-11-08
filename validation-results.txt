@@ -1,4 +1,4 @@
-mysh validation, C-only test suite; Unix time: 1793730650
+mysh validation, C-only test suite; Unix time: 1794141086
 
 $ gcc --version
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
@@ -396,178 +396,178 @@ EXIT: 0
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi | cat; (cd /; pwd); sleep 0.01 & wait
 hi
 /
-==4470== Memcheck, a memory error detector
-==4470== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4470== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4470== Command: ./mysh -c echo\ hi\ |\ cat;\ (cd\ /;\ pwd);\ sleep\ 0.01\ &\ wait
-==4470== 
-==4471== 
-==4471== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4471== 
-==4471== HEAP SUMMARY:
-==4471==     in use at exit: 2,439 bytes in 70 blocks
-==4471==   total heap usage: 132 allocs, 62 frees, 25,236 bytes allocated
-==4471== 
-==4471== LEAK SUMMARY:
-==4471==    definitely lost: 0 bytes in 0 blocks
-==4471==    indirectly lost: 0 bytes in 0 blocks
-==4471==      possibly lost: 0 bytes in 0 blocks
-==4471==    still reachable: 2,439 bytes in 70 blocks
-==4471==         suppressed: 0 bytes in 0 blocks
-==4471== Reachable blocks (those to which a pointer was found) are not shown.
-==4471== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==4471== 
-==4471== For lists of detected and suppressed errors, rerun with: -s
-==4471== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==4473== 
-==4473== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4473== 
-==4473== HEAP SUMMARY:
-==4473==     in use at exit: 2,439 bytes in 70 blocks
-==4473==   total heap usage: 154 allocs, 84 frees, 25,772 bytes allocated
-==4473== 
-==4473== LEAK SUMMARY:
-==4473==    definitely lost: 0 bytes in 0 blocks
-==4473==    indirectly lost: 0 bytes in 0 blocks
-==4473==      possibly lost: 0 bytes in 0 blocks
-==4473==    still reachable: 2,439 bytes in 70 blocks
-==4473==         suppressed: 0 bytes in 0 blocks
-==4473== Reachable blocks (those to which a pointer was found) are not shown.
-==4473== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==4473== 
-==4473== For lists of detected and suppressed errors, rerun with: -s
-==4473== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-[1] 4474
-==4470== 
-==4470== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4470== 
-==4470== HEAP SUMMARY:
-==4470==     in use at exit: 0 bytes in 0 blocks
-==4470==   total heap usage: 159 allocs, 159 frees, 21,609 bytes allocated
-==4470== 
-==4470== All heap blocks were freed -- no leaks are possible
-==4470== 
-==4470== For lists of detected and suppressed errors, rerun with: -s
-==4470== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18296== Memcheck, a memory error detector
+==18296== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18296== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18296== Command: ./mysh -c echo\ hi\ |\ cat;\ (cd\ /;\ pwd);\ sleep\ 0.01\ &\ wait
+==18296== 
+==18297== 
+==18297== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18297== 
+==18297== HEAP SUMMARY:
+==18297==     in use at exit: 2,439 bytes in 70 blocks
+==18297==   total heap usage: 132 allocs, 62 frees, 25,236 bytes allocated
+==18297== 
+==18297== LEAK SUMMARY:
+==18297==    definitely lost: 0 bytes in 0 blocks
+==18297==    indirectly lost: 0 bytes in 0 blocks
+==18297==      possibly lost: 0 bytes in 0 blocks
+==18297==    still reachable: 2,439 bytes in 70 blocks
+==18297==         suppressed: 0 bytes in 0 blocks
+==18297== Reachable blocks (those to which a pointer was found) are not shown.
+==18297== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==18297== 
+==18297== For lists of detected and suppressed errors, rerun with: -s
+==18297== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18299== 
+==18299== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18299== 
+==18299== HEAP SUMMARY:
+==18299==     in use at exit: 2,439 bytes in 70 blocks
+==18299==   total heap usage: 154 allocs, 84 frees, 25,772 bytes allocated
+==18299== 
+==18299== LEAK SUMMARY:
+==18299==    definitely lost: 0 bytes in 0 blocks
+==18299==    indirectly lost: 0 bytes in 0 blocks
+==18299==      possibly lost: 0 bytes in 0 blocks
+==18299==    still reachable: 2,439 bytes in 70 blocks
+==18299==         suppressed: 0 bytes in 0 blocks
+==18299== Reachable blocks (those to which a pointer was found) are not shown.
+==18299== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==18299== 
+==18299== For lists of detected and suppressed errors, rerun with: -s
+==18299== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[1] 18300
+==18296== 
+==18296== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18296== 
+==18296== HEAP SUMMARY:
+==18296==     in use at exit: 0 bytes in 0 blocks
+==18296==   total heap usage: 159 allocs, 159 frees, 21,609 bytes allocated
+==18296== 
+==18296== All heap blocks were freed -- no leaks are possible
+==18296== 
+==18296== For lists of detected and suppressed errors, rerun with: -s
+==18296== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
-$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi > /tmp/mysh-valgrind-q1ua6c/out; cat < /tmp/mysh-valgrind-q1ua6c/out | cat; echo restored
+$ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hi > /tmp/mysh-valgrind-ZzigNC/out; cat < /tmp/mysh-valgrind-ZzigNC/out | cat; echo restored
 hi
 restored
-==4475== Memcheck, a memory error detector
-==4475== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4475== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4475== Command: ./mysh -c echo\ hi\ \>\ /tmp/mysh-valgrind-q1ua6c/out;\ cat\ \<\ /tmp/mysh-valgrind-q1ua6c/out\ |\ cat;\ echo\ restored
-==4475== 
-==4475== 
-==4475== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4475== 
-==4475== HEAP SUMMARY:
-==4475==     in use at exit: 0 bytes in 0 blocks
-==4475==   total heap usage: 121 allocs, 121 frees, 23,044 bytes allocated
-==4475== 
-==4475== All heap blocks were freed -- no leaks are possible
-==4475== 
-==4475== For lists of detected and suppressed errors, rerun with: -s
-==4475== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18301== Memcheck, a memory error detector
+==18301== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18301== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18301== Command: ./mysh -c echo\ hi\ \>\ /tmp/mysh-valgrind-ZzigNC/out;\ cat\ \<\ /tmp/mysh-valgrind-ZzigNC/out\ |\ cat;\ echo\ restored
+==18301== 
+==18301== 
+==18301== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18301== 
+==18301== HEAP SUMMARY:
+==18301==     in use at exit: 0 bytes in 0 blocks
+==18301==   total heap usage: 122 allocs, 122 frees, 23,050 bytes allocated
+==18301== 
+==18301== All heap blocks were freed -- no leaks are possible
+==18301== 
+==18301== For lists of detected and suppressed errors, rerun with: -s
+==18301== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo before; echo x |
-==4478== Memcheck, a memory error detector
-==4478== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4478== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4478== Command: ./mysh -c echo\ before;\ echo\ x\ |
-==4478== 
+==18304== Memcheck, a memory error detector
+==18304== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18304== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18304== Command: ./mysh -c echo\ before;\ echo\ x\ |
+==18304== 
 mysh: syntax: byte 21: expected command
-==4478== 
-==4478== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4478== 
-==4478== HEAP SUMMARY:
-==4478==     in use at exit: 0 bytes in 0 blocks
-==4478==   total heap usage: 62 allocs, 62 frees, 12,899 bytes allocated
-==4478== 
-==4478== All heap blocks were freed -- no leaks are possible
-==4478== 
-==4478== For lists of detected and suppressed errors, rerun with: -s
-==4478== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18304== 
+==18304== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18304== 
+==18304== HEAP SUMMARY:
+==18304==     in use at exit: 0 bytes in 0 blocks
+==18304==   total heap usage: 62 allocs, 62 frees, 12,899 bytes allocated
+==18304== 
+==18304== All heap blocks were freed -- no leaks are possible
+==18304== 
+==18304== For lists of detected and suppressed errors, rerun with: -s
+==18304== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 2
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo hello > /definitely-missing-mysh/out
-==4479== Memcheck, a memory error detector
-==4479== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4479== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4479== Command: ./mysh -c echo\ hello\ \>\ /definitely-missing-mysh/out
-==4479== 
+==18305== Memcheck, a memory error detector
+==18305== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18305== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18305== Command: ./mysh -c echo\ hello\ \>\ /definitely-missing-mysh/out
+==18305== 
 mysh: /definitely-missing-mysh/out: No such file or directory
-==4479== 
-==4479== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4479== 
-==4479== HEAP SUMMARY:
-==4479==     in use at exit: 0 bytes in 0 blocks
-==4479==   total heap usage: 52 allocs, 52 frees, 12,190 bytes allocated
-==4479== 
-==4479== All heap blocks were freed -- no leaks are possible
-==4479== 
-==4479== For lists of detected and suppressed errors, rerun with: -s
-==4479== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18305== 
+==18305== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18305== 
+==18305== HEAP SUMMARY:
+==18305==     in use at exit: 0 bytes in 0 blocks
+==18305==   total heap usage: 52 allocs, 52 frees, 12,190 bytes allocated
+==18305== 
+==18305== All heap blocks were freed -- no leaks are possible
+==18305== 
+==18305== For lists of detected and suppressed errors, rerun with: -s
+==18305== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 1
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c nonexistent_mysh_command
-==4480== Memcheck, a memory error detector
-==4480== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4480== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4480== Command: ./mysh -c nonexistent_mysh_command
-==4480== 
+==18306== Memcheck, a memory error detector
+==18306== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18306== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18306== Command: ./mysh -c nonexistent_mysh_command
+==18306== 
 mysh: nonexistent_mysh_command: No such file or directory
-==4481== 
-==4481== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4481== 
-==4481== HEAP SUMMARY:
-==4481==     in use at exit: 358 bytes in 11 blocks
-==4481==   total heap usage: 74 allocs, 63 frees, 13,883 bytes allocated
-==4481== 
-==4481== LEAK SUMMARY:
-==4481==    definitely lost: 0 bytes in 0 blocks
-==4481==    indirectly lost: 0 bytes in 0 blocks
-==4481==      possibly lost: 0 bytes in 0 blocks
-==4481==    still reachable: 358 bytes in 11 blocks
-==4481==         suppressed: 0 bytes in 0 blocks
-==4481== Reachable blocks (those to which a pointer was found) are not shown.
-==4481== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==4481== 
-==4481== For lists of detected and suppressed errors, rerun with: -s
-==4481== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==4480== 
-==4480== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4480== 
-==4480== HEAP SUMMARY:
-==4480==     in use at exit: 0 bytes in 0 blocks
-==4480==   total heap usage: 40 allocs, 40 frees, 11,367 bytes allocated
-==4480== 
-==4480== All heap blocks were freed -- no leaks are possible
-==4480== 
-==4480== For lists of detected and suppressed errors, rerun with: -s
-==4480== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18307== 
+==18307== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18307== 
+==18307== HEAP SUMMARY:
+==18307==     in use at exit: 358 bytes in 11 blocks
+==18307==   total heap usage: 74 allocs, 63 frees, 13,883 bytes allocated
+==18307== 
+==18307== LEAK SUMMARY:
+==18307==    definitely lost: 0 bytes in 0 blocks
+==18307==    indirectly lost: 0 bytes in 0 blocks
+==18307==      possibly lost: 0 bytes in 0 blocks
+==18307==    still reachable: 358 bytes in 11 blocks
+==18307==         suppressed: 0 bytes in 0 blocks
+==18307== Reachable blocks (those to which a pointer was found) are not shown.
+==18307== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==18307== 
+==18307== For lists of detected and suppressed errors, rerun with: -s
+==18307== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18306== 
+==18306== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18306== 
+==18306== HEAP SUMMARY:
+==18306==     in use at exit: 0 bytes in 0 blocks
+==18306==   total heap usage: 40 allocs, 40 frees, 11,367 bytes allocated
+==18306== 
+==18306== All heap blocks were freed -- no leaks are possible
+==18306== 
+==18306== For lists of detected and suppressed errors, rerun with: -s
+==18306== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 127
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c sh -c 'exit 7' & wait %1
-==4482== Memcheck, a memory error detector
-==4482== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4482== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4482== Command: ./mysh -c sh\ -c\ 'exit\ 7'\ &\ wait\ %1
-==4482== 
-[1] 4483
-==4482== 
-==4482== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4482== 
-==4482== HEAP SUMMARY:
-==4482==     in use at exit: 0 bytes in 0 blocks
-==4482==   total heap usage: 86 allocs, 86 frees, 13,262 bytes allocated
-==4482== 
-==4482== All heap blocks were freed -- no leaks are possible
-==4482== 
-==4482== For lists of detected and suppressed errors, rerun with: -s
-==4482== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18308== Memcheck, a memory error detector
+==18308== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18308== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18308== Command: ./mysh -c sh\ -c\ 'exit\ 7'\ &\ wait\ %1
+==18308== 
+[1] 18309
+==18308== 
+==18308== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18308== 
+==18308== HEAP SUMMARY:
+==18308==     in use at exit: 0 bytes in 0 blocks
+==18308==   total heap usage: 86 allocs, 86 frees, 13,262 bytes allocated
+==18308== 
+==18308== All heap blocks were freed -- no leaks are possible
+==18308== 
+==18308== For lists of detected and suppressed errors, rerun with: -s
+==18308== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 7
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c false; echo $?; cat <<< "$?"; cat <<E
@@ -577,64 +577,64 @@ E
 1
 0
 0
-==4484== Memcheck, a memory error detector
-==4484== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4484== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4484== Command: ./mysh -c false;\ echo\ $?;\ cat\ \<\<\<\ "$?";\ cat\ \<\<E_$?_E_
-==4484== 
-==4484== 
-==4484== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4484== 
-==4484== HEAP SUMMARY:
-==4484==     in use at exit: 0 bytes in 0 blocks
-==4484==   total heap usage: 129 allocs, 129 frees, 22,504 bytes allocated
-==4484== 
-==4484== All heap blocks were freed -- no leaks are possible
-==4484== 
-==4484== For lists of detected and suppressed errors, rerun with: -s
-==4484== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18310== Memcheck, a memory error detector
+==18310== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18310== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18310== Command: ./mysh -c false;\ echo\ $?;\ cat\ \<\<\<\ "$?";\ cat\ \<\<E_$?_E_
+==18310== 
+==18310== 
+==18310== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18310== 
+==18310== HEAP SUMMARY:
+==18310==     in use at exit: 0 bytes in 0 blocks
+==18310==   total heap usage: 131 allocs, 131 frees, 22,519 bytes allocated
+==18310== 
+==18310== All heap blocks were freed -- no leaks are possible
+==18310== 
+==18310== For lists of detected and suppressed errors, rerun with: -s
+==18310== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo x 2>&1; echo y 3>&1 1>&3; echo restored
 x
 y
 restored
-==4488== Memcheck, a memory error detector
-==4488== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4488== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4488== Command: ./mysh -c echo\ x\ 2\>&1;\ echo\ y\ 3\>&1\ 1\>&3;\ echo\ restored
-==4488== 
-==4488== 
-==4488== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4488== 
-==4488== HEAP SUMMARY:
-==4488==     in use at exit: 0 bytes in 0 blocks
-==4488==   total heap usage: 121 allocs, 121 frees, 25,986 bytes allocated
-==4488== 
-==4488== All heap blocks were freed -- no leaks are possible
-==4488== 
-==4488== For lists of detected and suppressed errors, rerun with: -s
-==4488== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18314== Memcheck, a memory error detector
+==18314== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18314== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18314== Command: ./mysh -c echo\ x\ 2\>&1;\ echo\ y\ 3\>&1\ 1\>&3;\ echo\ restored
+==18314== 
+==18314== 
+==18314== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18314== 
+==18314== HEAP SUMMARY:
+==18314==     in use at exit: 0 bytes in 0 blocks
+==18314==   total heap usage: 121 allocs, 121 frees, 25,986 bytes allocated
+==18314== 
+==18314== All heap blocks were freed -- no leaks are possible
+==18314== 
+==18314== For lists of detected and suppressed errors, rerun with: -s
+==18314== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 0
 
 $ valgrind --leak-check=full --track-fds=yes --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=99 ./mysh -c echo x 2>&bad
-==4489== Memcheck, a memory error detector
-==4489== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==4489== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==4489== Command: ./mysh -c echo\ x\ 2\>&bad
-==4489== 
+==18315== Memcheck, a memory error detector
+==18315== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==18315== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==18315== Command: ./mysh -c echo\ x\ 2\>&bad
+==18315== 
 mysh: syntax: byte 13: expected descriptor number or '-' after duplication
-==4489== 
-==4489== FILE DESCRIPTORS: 3 open (3 std) at exit.
-==4489== 
-==4489== HEAP SUMMARY:
-==4489==     in use at exit: 0 bytes in 0 blocks
-==4489==   total heap usage: 48 allocs, 48 frees, 12,193 bytes allocated
-==4489== 
-==4489== All heap blocks were freed -- no leaks are possible
-==4489== 
-==4489== For lists of detected and suppressed errors, rerun with: -s
-==4489== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==18315== 
+==18315== FILE DESCRIPTORS: 3 open (3 std) at exit.
+==18315== 
+==18315== HEAP SUMMARY:
+==18315==     in use at exit: 0 bytes in 0 blocks
+==18315==   total heap usage: 48 allocs, 48 frees, 12,193 bytes allocated
+==18315== 
+==18315== All heap blocks were freed -- no leaks are possible
+==18315== 
+==18315== For lists of detected and suppressed errors, rerun with: -s
+==18315== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 EXIT: 2
 
 PASS: C-only tests; GCC, Clang C23, 13 functional groups, 10 PTY groups, 20 PTY repeats, static analysis, ASan/UBSan, Valgrind.

@@ -1,10 +1,10 @@
-/* Общие функции C-тестов: запуск процесса, сбор вывода и проверки. */
 #ifndef TEST_COMMON_H
 #define TEST_COMMON_H
+void close_extra_fds(void);
 #include <sys/types.h>
 typedef struct {
-    char *out, *err;
-    int status;
+	char *out, *err;
+	int status;
 } Result;
 void require(int condition, const char *message);
 void sleep_ms(long milliseconds);

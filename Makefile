@@ -1,6 +1,6 @@
 CC = gcc
 CPPFLAGS = -D_POSIX_C_SOURCE=200809L
-# GCC 13 calls the C23 dialect c2x; modern compilers accept c23.
+# GCC 13 использует имя c2x, новые компиляторы понимают c23
 CSTD := $(shell printf '' | $(CC) -std=c23 -x c -E - >/dev/null 2>&1 && echo c23 || echo c2x)
 CFLAGS = -std=$(CSTD) -Wall -Wextra -Wpedantic -O2
 SRC = $(wildcard src/*.c)

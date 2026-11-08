@@ -1,4 +1,3 @@
-/* Builtin dispatch and shell state mutation. */
 #ifndef BUILTINS_H
 #define BUILTINS_H
 #include "exec.h"
