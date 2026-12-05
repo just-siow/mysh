@@ -101,19 +101,12 @@ int main(int argc, char **argv) {
 					   "-Wextra",
 					   "-Xanalyzer",
 					   "-analyzer-output=text",
-					   "src/builtins.c",
 					   "src/exec.c",
-					   "src/expand.c",
 					   "src/editor.c",
-					   "src/history.c",
-					   "src/completion.c",
 					   "src/jobs.c",
 					   "src/lexer.c",
 					   "src/main.c",
 					   "src/parser.c",
-					   "src/redir.c",
-					   "src/signals.c",
-					   "src/util.c",
 					   NULL};
 	Result r = step(log, analyze, 0, 120);
 	require(!strstr(r.err, "warning:"), "static analyzer warning");
@@ -143,7 +136,7 @@ int main(int argc, char **argv) {
 	valgrind(log, "false; echo $?; cat <<< \"$?\"; cat <<E\n$?\nE\n", 0);
 	valgrind(log, "echo x 2>&1; echo y 3>&1 1>&3; echo restored", 0);
 	valgrind(log, "echo x 2>&bad", 2);
-	fputs("\nPASS: C-only tests; GCC, Clang C23, 13 functional groups, 10 PTY groups, 20 PTY "
+	fputs("\nPASS: C-only tests; GCC, Clang C23, 13 functional groups, 11 PTY groups, 20 PTY "
 		  "repeats, static analysis, ASan/UBSan, Valgrind.\n",
 		  log);
 	require(fclose(log) == 0, "close validation log");

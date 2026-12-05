@@ -1,6 +1,5 @@
 /mysh
-*.o
-__pycache__/
-/test-results/
-*.plist
 /tests/bin/
+*.o
+*.plist
+*:Zone.Identifier

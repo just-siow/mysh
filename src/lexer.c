@@ -1,9 +1,9 @@
-#include "lexer.h"
-#include "util.h"
+#include "shell.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+
 static void add(Tokens *t, Kind k, char *s, size_t p, int plain) {
 	t->v = resize(t->v, (t->n + 1) * sizeof(*t->v));
 	t->v[t->n++] = (Token){.kind = k, .text = s, .pos = p, .plain = plain};

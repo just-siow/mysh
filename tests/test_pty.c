@@ -392,6 +392,54 @@ static void mixed_pipeline(const char *path) {
 	contains(&t, "130\r\n");
 	close_terminal(&t);
 }
+static void job_pid_arguments(const char *path) {
+	Terminal t = open_terminal(path);
+	command(&t, "bg");
+	contains(&t, "no such job");
+	command(&t, "sleep 100 | sleep 100 | sleep 100 &");
+	pid_t pids[8], group;
+	require(children(&t, pids) == 3, "PID test pipeline created");
+	command(&t, "kill -s STOP %1");
+	char line[128];
+	snprintf(line, sizeof(line), "bg %ld", (long)pids[1]);
+	command(&t, line);
+	contains(&t, "Running");
+	sleep_ms(100);
+	for(size_t i = 0; i < 3; i++) {
+		require(process_state(pids[i], &group) != 'T', "bg PID resumes whole pipeline");
+	}
+	command(&t, line);
+	contains(&t, "Running");
+	command(&t, "bg abc");
+	contains(&t, "invalid arguments");
+	command(&t, "bg 0");
+	contains(&t, "invalid arguments");
+	command(&t, "fg -1");
+	contains(&t, "invalid arguments");
+	snprintf(line, sizeof(line), "bg %ld", (long)getpid());
+	command(&t, line);
+	contains(&t, "no such job");
+	snprintf(line, sizeof(line), "fg %ld\n", (long)pids[0]);
+	write_all(t.fd, line);
+	expect(&t, "\r\n");
+	sleep_ms(100);
+	write_all(t.fd, "\032");
+	expect(&t, "mysh$ ");
+	command(&t, "jobs");
+	contains(&t, "Stopped");
+	snprintf(line, sizeof(line), "fg %ld\n", (long)pids[1]);
+	write_all(t.fd, line);
+	expect(&t, "\r\n");
+	sleep_ms(100);
+	write_all(t.fd, "\003");
+	expect(&t, "mysh$ ");
+	command(&t, "echo $?");
+	contains(&t, "130\r\n");
+	require(children(&t, pids) == 0, "Ctrl-C removes whole PID-selected job");
+	command(&t, "bg");
+	contains(&t, "no such job");
+	close_terminal(&t);
+}
 int main(int argc, char **argv) {
 	long repeats = 1;
 	if(argc == 2) {
@@ -433,7 +481,10 @@ int main(int argc, char **argv) {
 		puts("RUN: mixed_pipeline");
 		fflush(stdout);
 		mixed_pipeline(path);
-		printf("PASS: 10 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
+		puts("RUN: job_pid_arguments");
+		fflush(stdout);
+		job_pid_arguments(path);
+		printf("PASS: 11 PTY groups (C), repetition %ld/%ld\n", i + 1, repeats);
 		fflush(stdout);
 	}
 	free(path);

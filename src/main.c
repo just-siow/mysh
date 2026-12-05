@@ -1,10 +1,4 @@
-#include "lexer.h"
-#include "parser.h"
-#include "exec.h"
-#include "util.h"
-#include "signals.h"
-#include "editor.h"
-#include "history.h"
+#include "shell.h"
 #include <locale.h>
 #include <unistd.h>
 #include <poll.h>
@@ -255,4 +249,61 @@ int main(int argc, char **argv) {
 	jobs_destroy(&sh.jobs, 1);
 	history_free(&history);
 	return status;
+}
+
+void *mem(size_t n) {
+	void *p = calloc(1, n);
+	if(!p) {
+		perror("mysh: memory");
+		exit(1);
+	}
+	return p;
+}
+void *resize(void *p, size_t n) {
+	void *q = realloc(p, n);
+	if(!q) {
+		perror("mysh: memory");
+		exit(1);
+	}
+	return q;
+}
+char *copy(const char *s) {
+	size_t n = strlen(s) + 1;
+	char *p = mem(n);
+	memcpy(p, s, n);
+	return p;
+}
+void error(const char *w, const char *m) {
+	fprintf(stderr, "mysh: %s: %s\n", w, m);
+}
+int syserror(const char *w) {
+	error(w, strerror(errno));
+	return 1;
+}
+
+void print_quoted(const char *s) {
+	putchar('"');
+	for(; *s; s++) {
+		switch(*s) {
+		case '\n':
+			fputs("\\n", stdout);
+			break;
+		case '\t':
+			fputs("\\t", stdout);
+			break;
+		case '\r':
+			fputs("\\r", stdout);
+			break;
+		case '\\':
+			fputs("\\\\", stdout);
+			break;
+		case '"':
+			fputs("\\\"", stdout);
+			break;
+		default:
+			putchar((unsigned char)*s);
+			break;
+		}
+	}
+	putchar('"');
 }
